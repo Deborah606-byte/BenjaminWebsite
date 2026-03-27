@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 
-const NAVY = '#1B2E6B'
+const NAVY = '#111827'
 const AMBER = '#F5A623'
 const SF = { fontFamily: 'Sora, sans-serif' }
 
@@ -89,22 +89,22 @@ const archiveItems = [
 // --- HERO ---
 function ProjectsHero() {
   return (
-    <section className="pt-32 pb-16 px-6 md:px-12 lg:px-24 bg-white">
+    <section className="pt-32 pb-16 px-6 md:px-12 lg:px-24 bg-transparent">
       <div className="max-w-6xl mx-auto flex flex-col-reverse lg:flex-row items-center gap-12">
 
         {/* Text */}
-        <div className="flex-1">
+        <div className="flex-1 animate-fade-up">
           <span
             className="inline-block text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-6"
             style={{ backgroundColor: `${AMBER}20`, color: AMBER, ...SF }}
           >
             The Researcher
           </span>
-          <h1 className="font-bold text-4xl md:text-5xl leading-tight mb-6" style={{ color: NAVY, ...SF }}>
+          <h1 className="font-bold text-4xl md:text-5xl leading-tight mb-6" style={{ color: "white", ...SF }}>
             Strategic Projects &{' '}
             <span style={{ color: AMBER }}>Creative Inquiries</span>
           </h1>
-          <p className="text-gray-600 text-base leading-relaxed max-w-lg">
+          <p className="text-gray-300 text-base leading-relaxed max-w-lg">
             An exploration of the intersection between cognitive science, digital
             equity, and human-centered design. Each project serves as a bridge
             between theoretical research and practical technological solutions.
@@ -113,8 +113,8 @@ function ProjectsHero() {
 
         {/* Image + Badge */}
         <div className="flex-1 flex justify-center lg:justify-end">
-          <div className="relative">
-            <div className="w-64 h-52 md:w-72 md:h-60 rounded-2xl overflow-hidden bg-gray-100">
+          <div className="relative animate-fade-up">
+            <div className="w-64 h-52 md:w-72 md:h-60 rounded-2xl overflow-hidden bg-white/5">
               <img
                 src="/assets/PROJECTSPIC.jpeg"
                 alt="Projects"
@@ -127,11 +127,11 @@ function ProjectsHero() {
             </div>
             {/* Badge */}
             <div
-              className="absolute -bottom-4 -right-4 px-5 py-3 rounded-xl"
-              style={{ backgroundColor: `${AMBER}15`, border: `1px solid ${AMBER}40` }}
+              className="absolute -bottom-4 -right-4 px-5 py-3 rounded-xl backdrop-blur-md animate-fade-up"
+              style={{ backgroundColor: `rgba(245, 166, 35, 0.9)`, border: `1px solid rgba(255, 255, 255, 0.2)`, boxShadow: '0 8px 32px rgba(0,0,0,0.3)' }}
             >
-              <p className="font-bold text-2xl" style={{ color: NAVY, ...SF }}>12+</p>
-              <p className="text-xs text-gray-600">Active Research Streams</p>
+              <p className="font-bold text-2xl text-white" style={SF}>12+</p>
+              <p className="text-xs font-medium text-white/90">Active Research Streams</p>
             </div>
           </div>
         </div>
@@ -144,19 +144,19 @@ function ProjectsHero() {
 // --- ONGOING PROJECTS ---
 function OngoingProjects() {
   return (
-    <section className="py-20 px-6 md:px-12 lg:px-24 bg-gray-50">
+    <section className="py-20 px-6 md:px-12 lg:px-24 bg-transparent">
       <div className="max-w-6xl mx-auto">
-        <h2 className="font-bold text-2xl mb-2" style={{ color: NAVY, ...SF }}>
+        <h2 className="font-bold text-2xl mb-2" style={{ color: "white", ...SF }}>
           Ongoing Projects
         </h2>
         <div style={{ width: '3rem', height: '3px', backgroundColor: AMBER, marginBottom: '2.5rem' }} />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {ongoingProjects.map((project) => (
+          {ongoingProjects.map((project, idx) => (
             <div
               key={project.id}
-              className="rounded-2xl overflow-hidden bg-white flex flex-col"
-              style={{ boxShadow: '0 2px 20px rgba(27,46,107,0.08)' }}
+              className="rounded-2xl overflow-hidden bg-[#111827] border border-white/5 flex flex-col hover:-translate-y-2 transition-transform duration-300 animate-fade-up"
+              style={{ boxShadow: '0 10px 30px rgba(0,0,0,0.2)', animationDelay: `${idx * 100}ms` }}
             >
               {/* Image area */}
               <div
@@ -174,18 +174,18 @@ function OngoingProjects() {
                     <span
                       key={tag}
                       className="text-xs font-semibold px-2.5 py-1 rounded-full"
-                      style={{ backgroundColor: `${NAVY}10`, color: NAVY, ...SF }}
+                      style={{ backgroundColor: `${NAVY}10`, color: "white", ...SF }}
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
 
-                <h3 className="font-bold text-base" style={{ color: NAVY, ...SF }}>
+                <h3 className="font-bold text-base" style={{ color: "white", ...SF }}>
                   {project.title}
                 </h3>
 
-                <p className="text-sm text-gray-500 leading-relaxed flex-1">
+                <p className="text-sm text-gray-400 leading-relaxed flex-1">
                   {project.description}
                 </p>
 
@@ -211,19 +211,19 @@ function OngoingProjects() {
 // --- FLAGSHIP CASE STUDIES ---
 function CaseStudies() {
   return (
-    <section className="py-20 px-6 md:px-12 lg:px-24 bg-white">
+    <section className="py-20 px-6 md:px-12 lg:px-24 bg-transparent">
       <div className="max-w-6xl mx-auto">
-        <h2 className="font-bold text-2xl mb-2" style={{ color: NAVY, ...SF }}>
+        <h2 className="font-bold text-2xl mb-2" style={{ color: "white", ...SF }}>
           Flagship Case Studies
         </h2>
         <div style={{ width: '3rem', height: '3px', backgroundColor: AMBER, marginBottom: '2.5rem' }} />
 
         <div className="flex flex-col gap-12">
-          {caseStudies.map((study) => (
+          {caseStudies.map((study, idx) => (
             <div
               key={study.id}
-              className={`flex flex-col ${study.imageRight ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-8 items-center rounded-2xl overflow-hidden`}
-              style={{ boxShadow: '0 2px 20px rgba(27,46,107,0.08)' }}
+              className={`flex flex-col ${study.imageRight ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-8 items-center rounded-2xl overflow-hidden bg-[#111827] border border-white/5 animate-fade-up`}
+              style={{ boxShadow: '0 10px 30px rgba(0,0,0,0.2)', animationDelay: `${idx * 150}ms` }}
             >
               {/* Image */}
               <div
@@ -238,7 +238,7 @@ function CaseStudies() {
 
               {/* Content */}
               <div className="flex-1 p-8">
-                <h3 className="font-bold text-xl mb-6" style={{ color: NAVY, ...SF }}>
+                <h3 className="font-bold text-xl mb-6" style={{ color: "white", ...SF }}>
                   {study.title}
                 </h3>
 
@@ -255,7 +255,7 @@ function CaseStudies() {
                       >
                         {item.label}
                       </p>
-                      <p className="text-sm text-gray-600 leading-relaxed">{item.text}</p>
+                      <p className="text-sm text-gray-300 leading-relaxed">{item.text}</p>
                     </div>
                   ))}
                 </div>
@@ -271,30 +271,30 @@ function CaseStudies() {
 // --- PROJECT ARCHIVE ---
 function ProjectArchive() {
   return (
-    <section className="py-20 px-6 md:px-12 lg:px-24 bg-gray-50">
+    <section className="py-20 px-6 md:px-12 lg:px-24 bg-transparent">
       <div className="max-w-6xl mx-auto">
-        <h2 className="font-bold text-2xl mb-1" style={{ color: NAVY, ...SF }}>
+        <h2 className="font-bold text-2xl mb-1" style={{ color: "white", ...SF }}>
           Project Archive
         </h2>
-        <p className="text-gray-500 text-sm mb-2">Past collaborations and smaller research inquiries.</p>
+        <p className="text-gray-400 text-sm mb-2">Past collaborations and smaller research inquiries.</p>
         <div style={{ width: '3rem', height: '3px', backgroundColor: AMBER, marginBottom: '2rem' }} />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {archiveItems.map((item) => (
+          {archiveItems.map((item, idx) => (
             <div
               key={item.title}
-              className="flex items-start gap-4 p-5 rounded-xl bg-white group cursor-pointer hover:shadow-md transition-all"
-              style={{ boxShadow: '0 1px 8px rgba(27,46,107,0.06)' }}
+              className="flex items-start gap-4 p-5 rounded-xl bg-[#111827] border border-white/5 group cursor-pointer hover:shadow-lg hover:-translate-y-1 transition-all animate-fade-up"
+              style={{ boxShadow: '0 4px 15px rgba(0,0,0,0.1)', animationDelay: `${idx * 100}ms` }}
             >
               <div
                 className="w-10 h-10 rounded-lg flex items-center justify-center text-lg shrink-0"
-                style={{ backgroundColor: `${NAVY}08` }}
+                style={{ backgroundColor: `rgba(255,255,255,0.05)` }}
               >
                 {item.icon}
               </div>
               <div className="flex-1">
-                <p className="font-semibold text-sm" style={{ color: NAVY, ...SF }}>{item.title}</p>
-                <p className="text-xs text-gray-500 mt-0.5">{item.description}</p>
+                <p className="font-semibold text-sm" style={{ color: "white", ...SF }}>{item.title}</p>
+                <p className="text-xs text-gray-400 mt-0.5">{item.description}</p>
               </div>
               <span className="text-xs text-gray-400 shrink-0 mt-0.5">{item.year}</span>
             </div>
@@ -308,12 +308,9 @@ function ProjectArchive() {
 // --- CTA BANNER ---
 function CTABanner() {
   return (
-    <section className="py-20 px-6 md:px-12 lg:px-24 bg-white">
+    <section className="py-20 px-6 md:px-12 lg:px-24 bg-transparent">
       <div className="max-w-6xl mx-auto">
-        <div
-          className="px-10 py-16 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left"
-          style={{ backgroundColor: NAVY }}
-        >
+          <div className="px-10 py-16 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left bg-[#111827] border border-white/5 animate-fade-up">
           <h2 className="font-bold text-white text-2xl md:text-3xl" style={SF}>
             Interested in collaborating on a <br className="hidden md:block" />
             new initiative? Let's connect.
@@ -329,7 +326,7 @@ function CTABanner() {
             <a
               href="/assets/CV.pdf"
               download
-              className="inline-flex items-center justify-center px-6 py-3 rounded-full text-sm font-semibold transition-all hover:bg-white hover:text-blue-900 whitespace-nowrap"
+              className="inline-flex items-center justify-center px-6 py-3 rounded-full text-sm font-semibold transition-all hover:bg-transparent hover:text-blue-900 whitespace-nowrap"
               style={{ border: '2px solid white', color: 'white', ...SF }}
             >
               Download CV
@@ -342,6 +339,7 @@ function CTABanner() {
 }
 
 // --- PAGE EXPORT ---
+
 export default function Projects() {
   return (
     <>

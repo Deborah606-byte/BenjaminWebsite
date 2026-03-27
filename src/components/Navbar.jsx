@@ -31,8 +31,8 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 bg-white transition-all duration-300 ${
-        scrolled ? 'shadow-md py-3' : 'py-4'
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled ? 'bg-[#000424] shadow-md py-3' : 'bg-transparent py-4'
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
@@ -42,7 +42,7 @@ export default function Navbar() {
           className="font-bold text-lg tracking-tight"
           style={{ fontFamily: 'Sora, sans-serif' }}
         >
-          <span style={{ color: '#1B2E6B' }}>BENJAMIN </span>
+          <span style={{ color: "white" }}>BENJAMIN </span>
           <span style={{ color: '#F5A623' }}>AGYEMANG</span>
         </NavLink>
 
@@ -53,9 +53,9 @@ export default function Navbar() {
               key={link.path}
               to={link.path}
               end={link.path === '/'}
-              className="text-sm px-4 py-2 rounded-full transition-all duration-200 hover:bg-gray-100"
+              className="text-sm px-4 py-2 rounded-full transition-all duration-200 hover:bg-white/5"
               style={({ isActive }) => ({
-                color: isActive ? '#F5A623' : '#1B2E6B',
+                color: isActive ? "#F5A623" : "white",
                 fontWeight: isActive ? '600' : '500',
                 fontFamily: 'Sora, sans-serif',
               })}
@@ -80,17 +80,17 @@ export default function Navbar() {
           onClick={() => setMenuOpen(!menuOpen)}
         >
           <span
-            className={`block w-6 h-0.5 bg-blue-900 transition-all duration-300 ${
+            className={`block w-6 h-0.5 bg-white transition-all duration-300 ${
               menuOpen ? 'rotate-45 translate-y-2' : ''
             }`}
           />
           <span
-            className={`block w-6 h-0.5 bg-blue-900 transition-all duration-300 ${
+            className={`block w-6 h-0.5 bg-white transition-all duration-300 ${
               menuOpen ? 'opacity-0' : ''
             }`}
           />
           <span
-            className={`block w-6 h-0.5 bg-blue-900 transition-all duration-300 ${
+            className={`block w-6 h-0.5 bg-white transition-all duration-300 ${
               menuOpen ? '-rotate-45 -translate-y-2' : ''
             }`}
           />
@@ -103,15 +103,15 @@ export default function Navbar() {
           menuOpen ? 'max-h-96' : 'max-h-0'
         }`}
       >
-        <nav className="flex flex-col px-6 pb-4 pt-2 gap-1 bg-white border-t border-gray-100">
+        <nav className="flex flex-col px-6 pb-4 pt-2 gap-1 bg-[#000424] border-t border-gray-100/10">
           {navLinks.map((link) => (
             <NavLink
               key={link.path}
               to={link.path}
               end={link.path === '/'}
-              className="text-sm px-4 py-3 rounded-xl hover:bg-gray-50"
+              className="text-sm px-4 py-3 rounded-xl hover:bg-transparent"
               style={({ isActive }) => ({
-                color: isActive ? '#F5A623' : '#1B2E6B',
+                color: isActive ? "#F5A623" : "white",
                 fontFamily: 'Sora, sans-serif',
               })}
             >

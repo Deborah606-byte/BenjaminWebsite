@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 
-const NAVY = '#1B2E6B'
+const NAVY = '#111827'
 const AMBER = '#F5A623'
 const SF = { fontFamily: 'Sora, sans-serif' }
 
@@ -44,23 +44,23 @@ const awards = [
 // --- HERO ---
 function AboutHero() {
   return (
-    <section className="pt-32 pb-16 px-6 md:px-12 lg:px-24 bg-white">
+    <section className="pt-32 pb-16 px-6 md:px-12 lg:px-24 bg-transparent">
       <div className="max-w-6xl mx-auto flex flex-col-reverse lg:flex-row items-center gap-12">
 
         {/* Text */}
-        <div className="flex-1">
+        <div className="flex-1 animate-fade-up">
           <span
             className="inline-block text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-6"
             style={{ backgroundColor: `${AMBER}20`, color: AMBER, ...SF }}
           >
             The Researcher
           </span>
-          <h1 className="font-bold text-4xl md:text-5xl leading-tight mb-6" style={{ color: NAVY, ...SF }}>
+          <h1 className="font-bold text-4xl md:text-5xl leading-tight mb-6" style={{ color: "white", ...SF }}>
             Bridging Knowledge <br /> through{' '}
             <span style={{ color: AMBER }}>Intentional</span> <br />
             Design.
           </h1>
-          <p className="text-gray-600 text-base leading-relaxed max-w-lg">
+          <p className="text-gray-300 text-base leading-relaxed max-w-lg">
             Benjamin Agyemang is a multidisciplinary researcher and educator
             dedicated to the intersection of academic rigor and human-centered
             problem solving.
@@ -68,7 +68,7 @@ function AboutHero() {
         </div>
 
         {/* Image */}
-        <div className="flex-1 flex justify-center lg:justify-end">
+        <div className="flex-1 flex justify-center lg:justify-end animate-fade-up" style={{ animationDelay: '200ms' }}>
           <div
             className="w-64 h-72 md:w-72 md:h-80 rounded-3xl overflow-hidden bg-gray-200 relative"
             style={{ boxShadow: `8px 8px 0px ${AMBER}` }}
@@ -97,27 +97,27 @@ function AboutHero() {
 // --- RESEARCH SECTION ---
 function ResearchSection() {
   return (
-    <section className="py-20 px-6 md:px-12 lg:px-24 bg-gray-50">
+    <section className="py-20 px-6 md:px-12 lg:px-24 bg-transparent">
       <div className="max-w-6xl mx-auto">
-        <h2 className="font-bold text-3xl md:text-4xl mb-2" style={{ color: NAVY, ...SF }}>Research</h2>
-        <div style={{ width: '3rem', height: '3px', backgroundColor: AMBER, marginBottom: '2rem' }} />
+        <h2 className="font-bold text-3xl md:text-4xl mb-2 animate-fade-up" style={{ color: "white", ...SF }}>Research</h2>
+        <div className="animate-fade-up" style={{ width: '3rem', height: '3px', backgroundColor: AMBER, marginBottom: '2rem', animationDelay: '100ms' }} />
 
         <blockquote
-          className="text-lg md:text-xl font-semibold leading-relaxed mb-8 max-w-4xl"
-          style={{ color: NAVY, ...SF }}
+          className="text-lg md:text-xl font-semibold leading-relaxed mb-8 max-w-4xl animate-fade-up"
+          style={{ color: "white", animationDelay: '200ms', ...SF }}
         >
           "Research is not just about finding answers; it's about curating the
           questions that lead to meaningful change."
         </blockquote>
 
-        <p className="text-gray-600 leading-relaxed max-w-3xl mb-6">
+        <p className="text-gray-300 leading-relaxed max-w-3xl mb-6 animate-fade-up" style={{ animationDelay: '300ms' }}>
           With over a decade of experience in the academic and design spheres,
           Benjamin has cultivated a unique perspective that treats every project
           as an editorial journey. His work focuses on synthesizing complex data
           into accessible, human-centric narratives that empower learners and
           organizations alike.
         </p>
-        <p className="text-gray-600 leading-relaxed max-w-3xl">
+        <p className="text-gray-300 leading-relaxed max-w-3xl animate-fade-up" style={{ animationDelay: '400ms' }}>
           As an educator, he believes in the power of 'Intentional Asymmetry' —
           the idea that the most profound insights often come from the
           intersection of seemingly unrelated disciplines.
@@ -130,25 +130,25 @@ function ResearchSection() {
 // --- CREDENTIALS + PHILOSOPHY ---
 function CredentialsSection() {
   return (
-    <section className="py-20 px-6 md:px-12 lg:px-24 bg-white">
+    <section className="py-20 px-6 md:px-12 lg:px-24 bg-transparent">
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
 
         {/* Academic Credentials */}
-        <div className="bg-white rounded-2xl p-8" style={{ boxShadow: '0 2px 20px rgba(27,46,107,0.08)' }}>
+        <div className="bg-transparent rounded-2xl p-8 animate-fade-up" style={{ boxShadow: '0 2px 20px rgba(27,46,107,0.08)' }}>
           <div className="flex items-center gap-3 mb-6">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
               <path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z" stroke={NAVY} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
               <path d="M6 12v5c3 3 9 3 12 0v-5" stroke={NAVY} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
-            <h3 className="font-bold text-xl" style={{ color: NAVY, ...SF }}>Academic Credentials</h3>
+            <h3 className="font-bold text-xl" style={{ color: "white", ...SF }}>Academic Credentials</h3>
           </div>
           <div className="flex flex-col gap-5">
             {credentials.map((c) => (
               <div key={c.degree} className="flex gap-3">
                 <div className="w-1 rounded-full shrink-0 mt-1" style={{ backgroundColor: AMBER, minHeight: '2.5rem' }} />
                 <div>
-                  <p className="font-semibold text-sm" style={{ color: NAVY, ...SF }}>{c.degree}</p>
-                  <p className="text-gray-500 text-sm">{c.school} • {c.year}</p>
+                  <p className="font-semibold text-sm" style={{ color: "white", ...SF }}>{c.degree}</p>
+                  <p className="text-gray-400 text-sm">{c.school} • {c.year}</p>
                 </div>
               </div>
             ))}
@@ -156,7 +156,7 @@ function CredentialsSection() {
         </div>
 
         {/* Teaching Philosophy */}
-        <div className="rounded-2xl p-8 text-white" style={{ backgroundColor: NAVY }}>
+        <div className="rounded-2xl p-8 text-white animate-fade-up" style={{ backgroundColor: '#111827', border: '1px solid rgba(255,255,255,0.05)', animationDelay: '200ms' }}>
           <div className="flex items-center gap-3 mb-6">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
               <circle cx="12" cy="12" r="3" stroke={AMBER} strokeWidth="1.5"/>
@@ -187,16 +187,16 @@ function CredentialsSection() {
 // --- HUMAN CENTERED APPROACH ---
 function ApproachSection() {
   return (
-    <section className="py-20 px-6 md:px-12 lg:px-24 bg-gray-50">
+    <section className="py-20 px-6 md:px-12 lg:px-24 bg-transparent">
       <div className="max-w-6xl mx-auto">
-        <div className="rounded-2xl p-8 md:p-12 flex flex-col md:flex-row gap-10 items-start bg-white" style={{ boxShadow: '0 2px 20px rgba(27,46,107,0.08)' }}>
+        <div className="rounded-2xl p-8 md:p-12 flex flex-col md:flex-row gap-10 items-start bg-transparent animate-fade-up" style={{ boxShadow: '0 2px 20px rgba(27,46,107,0.08)' }}>
 
           {/* Text */}
           <div className="flex-1">
-            <h3 className="font-bold text-2xl mb-4" style={{ color: NAVY, ...SF }}>
+            <h3 className="font-bold text-2xl mb-4" style={{ color: "white", ...SF }}>
               The Human-Centered Approach
             </h3>
-            <p className="text-gray-600 leading-relaxed mb-6">
+            <p className="text-gray-300 leading-relaxed mb-6">
               Benjamin's design methodology is rooted in empathy and evidence. By
               utilizing 'Tonal Layering' in both visual and strategic planning, he
               ensures that the most vulnerable stakeholders are at the center of
@@ -207,7 +207,7 @@ function ApproachSection() {
                 <span
                   key={tag}
                   className="text-xs font-semibold px-3 py-1.5 rounded-full"
-                  style={{ backgroundColor: `${NAVY}10`, color: NAVY, ...SF }}
+                  style={{ backgroundColor: `rgba(255,255,255,0.05)`, color: "white", ...SF }}
                 >
                   {tag}
                 </span>
@@ -246,26 +246,26 @@ function ApproachSection() {
 // --- HONORS & AWARDS ---
 function AwardsSection() {
   return (
-    <section className="py-20 px-6 md:px-12 lg:px-24 bg-white">
+    <section className="py-20 px-6 md:px-12 lg:px-24 bg-transparent">
       <div className="max-w-6xl mx-auto">
-        <h2 className="font-bold text-3xl md:text-4xl mb-2" style={{ ...SF }}>
-          <span style={{ color: NAVY }}>Honors & </span>
+        <h2 className="font-bold text-3xl md:text-4xl mb-2 animate-fade-up" style={{ ...SF }}>
+          <span style={{ color: "white" }}>Honors & </span>
           <span style={{ color: AMBER }}>Awards</span>
         </h2>
-        <div style={{ width: '3rem', height: '3px', backgroundColor: AMBER, marginBottom: '2.5rem' }} />
+        <div className="animate-fade-up" style={{ width: '3rem', height: '3px', backgroundColor: AMBER, marginBottom: '2.5rem', animationDelay: '100ms' }} />
 
-        <div className="flex flex-col divide-y divide-gray-100">
-          {awards.map((award) => (
-            <div key={award.title} className="flex items-start justify-between py-6 group cursor-pointer">
+        <div className="flex flex-col divide-y divide-gray-100/10">
+          {awards.map((award, idx) => (
+            <div key={award.title} className="flex items-start justify-between py-6 group cursor-pointer animate-fade-up" style={{ animationDelay: `${idx * 150 + 200}ms` }}>
               <div className="flex gap-6 items-start">
                 <span className="text-sm font-semibold shrink-0 mt-0.5" style={{ color: AMBER, ...SF }}>
                   {award.year}
                 </span>
                 <div>
-                  <p className="font-semibold text-base mb-1 group-hover:text-amber-500 transition-colors" style={{ color: NAVY, ...SF }}>
+                  <p className="font-semibold text-base mb-1 group-hover:text-amber-500 transition-colors" style={{ color: "white", ...SF }}>
                     {award.title}
                   </p>
-                  <p className="text-sm text-gray-500">{award.org}</p>
+                  <p className="text-sm text-gray-400">{award.org}</p>
                 </div>
               </div>
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="shrink-0 mt-1 opacity-30 group-hover:opacity-100 transition-opacity">
@@ -282,11 +282,11 @@ function AwardsSection() {
 // --- CTA BANNER ---
 function CTABanner() {
   return (
-    <section className="py-20 px-6 md:px-12 lg:px-24 bg-gray-50">
+    <section className="py-20 px-6 md:px-12 lg:px-24 bg-transparent">
       <div className="max-w-6xl mx-auto">
         <div
-          className="px-10 py-16 rounded-3xl text-center"
-          style={{ backgroundColor: NAVY }}
+          className="px-10 py-16 rounded-3xl text-center animate-fade-up"
+          style={{ backgroundColor: '#111827', border: '1px solid rgba(255,255,255,0.05)' }}
         >
           <h2 className="font-bold text-white text-3xl md:text-4xl mb-8" style={SF}>
             Ready to collaborate on a scholarly journey?
@@ -302,7 +302,7 @@ function CTABanner() {
             </a>
             <a
               href="mailto:benjamin@example.com"
-              className="inline-flex items-center justify-center px-6 py-3 rounded-full text-sm font-semibold transition-all hover:bg-white hover:text-blue-900"
+              className="inline-flex items-center justify-center px-6 py-3 rounded-full text-sm font-semibold transition-all hover:bg-transparent hover:text-blue-900"
               style={{ border: '2px solid white', color: 'white', ...SF }}
             >
               Contact Benjamin

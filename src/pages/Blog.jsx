@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-const NAVY = '#1B2E6B'
+const NAVY = '#111827'
 const AMBER = '#F5A623'
 const SF = { fontFamily: 'Sora, sans-serif' }
 
@@ -150,8 +150,8 @@ const categories = [
 // --- HERO ---
 function BlogHero() {
   return (
-    <section className="pt-32 pb-6 px-6 md:px-12 lg:px-24 bg-white">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <section className="pt-32 pb-6 px-6 md:px-12 lg:px-24 bg-transparent">
+      <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-6 animate-fade-up">
         <div>
           <span
             className="inline-block text-xs font-semibold tracking-widest uppercase mb-4"
@@ -159,13 +159,13 @@ function BlogHero() {
           >
             Archive & Reflections
           </span>
-          <h1 className="font-bold text-4xl md:text-5xl leading-tight" style={{ color: NAVY, ...SF }}>
+          <h1 className="font-bold text-4xl md:text-5xl leading-tight" style={{ color: "white", ...SF }}>
             Curated{' '}
             <span style={{ color: AMBER }}>Insights</span>{' '}
             for the <br className="hidden md:block" />
             Modern Academic.
           </h1>
-          <p className="text-gray-500 text-sm mt-4 max-w-lg leading-relaxed">
+          <p className="text-gray-400 text-sm mt-4 max-w-lg leading-relaxed">
             Explorations at the intersection of rigorous research, intentional
             design, and the evolving landscape of higher education mentorship.
           </p>
@@ -182,13 +182,13 @@ function BlogHero() {
 // --- FEATURED POSTS ---
 function FeaturedPosts() {
   return (
-    <section className="py-10 px-6 md:px-12 lg:px-24 bg-white">
+    <section className="py-10 px-6 md:px-12 lg:px-24 bg-transparent">
       <div className="max-w-6xl mx-auto flex flex-col lg:flex-row gap-6">
 
         {/* Main featured */}
         <div
-          className="flex-1 relative rounded-2xl overflow-hidden flex flex-col justify-end p-8"
-          style={{ background: featuredPost.bg, minHeight: '320px' }}
+          className="flex-1 relative rounded-2xl overflow-hidden flex flex-col justify-end p-8 animate-fade-up"
+          style={{ background: featuredPost.bg, minHeight: '320px', animationDelay: '100ms' }}
         >
           <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%)' }} />
           <div className="relative z-10">
@@ -209,7 +209,7 @@ function FeaturedPosts() {
         </div>
 
         {/* Right column */}
-        <div className="flex flex-col gap-6 lg:w-72">
+        <div className="flex flex-col gap-6 lg:w-72 animate-fade-up" style={{ animationDelay: '200ms' }}>
           {/* Secondary */}
           <div className="rounded-2xl p-6 flex flex-col justify-between min-h-40" style={{ backgroundColor: NAVY }}>
             <span className="text-xs font-bold px-2.5 py-1 rounded-full w-fit" style={{ backgroundColor: `${AMBER}30`, color: AMBER, ...SF }}>
@@ -231,12 +231,12 @@ function FeaturedPosts() {
           </div>
 
           {/* Sidebar post */}
-          <div className="rounded-2xl p-6 flex flex-col gap-3" style={{ backgroundColor: '#f4f6fb' }}>
-            <span className="text-xs font-bold px-2.5 py-1 rounded-full w-fit" style={{ backgroundColor: `${NAVY}10`, color: NAVY, ...SF }}>
+          <div className="rounded-2xl p-6 flex flex-col gap-3" style={{ backgroundColor: '#111827', border: '1px solid rgba(255,255,255,0.05)' }}>
+            <span className="text-xs font-bold px-2.5 py-1 rounded-full w-fit" style={{ backgroundColor: `${AMBER}20`, color: AMBER, ...SF }}>
               {sidebarPost.category}
             </span>
-            <h3 className="font-bold text-sm leading-snug" style={{ color: NAVY, ...SF }}>{sidebarPost.title}</h3>
-            <p className="text-xs text-gray-500 leading-relaxed">{sidebarPost.excerpt}</p>
+            <h3 className="font-bold text-sm leading-snug" style={{ color: "white", ...SF }}>{sidebarPost.title}</h3>
+            <p className="text-xs text-gray-400 leading-relaxed">{sidebarPost.excerpt}</p>
             <div className="flex items-center justify-between mt-auto pt-2">
               <span className="text-xs text-gray-400">{sidebarPost.readTime}</span>
               <button className="w-7 h-7 rounded-full flex items-center justify-center" style={{ backgroundColor: `${NAVY}10` }}>
@@ -283,7 +283,7 @@ function MainContent() {
   }
 
   return (
-    <section className="py-10 px-6 md:px-12 lg:px-24 bg-white">
+    <section className="py-10 px-6 md:px-12 lg:px-24 bg-transparent">
       <div className="max-w-6xl mx-auto flex flex-col lg:flex-row gap-10">
 
         {/* Sidebar */}
@@ -291,7 +291,7 @@ function MainContent() {
 
           {/* Categories */}
           <div>
-            <p className="text-xs font-bold tracking-widest uppercase mb-4" style={{ color: NAVY, ...SF }}>
+            <p className="text-xs font-bold tracking-widest uppercase mb-4" style={{ color: "white", ...SF }}>
               Categories
             </p>
             <div className="flex flex-col gap-1">
@@ -323,9 +323,9 @@ function MainContent() {
           </div>
 
           {/* Newsletter */}
-          <div className="rounded-2xl p-5" style={{ backgroundColor: '#FDF0E0' }}>
-            <p className="font-bold text-sm mb-1" style={{ color: NAVY, ...SF }}>The Scholar's Digest</p>
-            <p className="text-xs text-gray-500 mb-4 leading-relaxed">
+          <div className="rounded-2xl p-5" style={{ backgroundColor: '#111827', border: '1px solid rgba(255,255,255,0.05)' }}>
+            <p className="font-bold text-sm mb-1" style={{ color: "white", ...SF }}>The Scholar's Digest</p>
+            <p className="text-xs text-gray-400 mb-4 leading-relaxed">
               Monthly reflections on the future of academia delivered to your inbox.
             </p>
             <input
@@ -333,13 +333,13 @@ function MainContent() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Email address"
-              className="w-full px-3 py-2.5 rounded-lg text-xs border border-gray-200 outline-none mb-3 bg-white"
+              className="w-full px-3 py-2.5 rounded-lg text-xs border border-white/20 text-white outline-none mb-3 bg-transparent placeholder-gray-500"
               style={{ fontFamily: 'DM Sans, sans-serif' }}
             />
             <button
               onClick={handleSubscribe}
               className="w-full py-2.5 rounded-lg text-xs font-semibold text-white transition-all hover:opacity-90"
-              style={{ backgroundColor: NAVY, ...SF }}
+              style={{ backgroundColor: AMBER, ...SF }}
             >
               SUBSCRIBE
             </button>
@@ -354,10 +354,11 @@ function MainContent() {
               <p className="text-lg font-semibold" style={SF}>No articles in this category yet.</p>
             </div>
           ) : (
-            visibleArticles.map((article) => (
+            visibleArticles.map((article, idx) => (
               <div
                 key={article.id}
-                className="flex flex-col md:flex-row gap-5 pb-8 border-b border-gray-100 last:border-0"
+                className="flex flex-col md:flex-row gap-5 pb-8 border-b border-white/10 last:border-0 animate-fade-up"
+                style={{ animationDelay: `${idx * 150 + 100}ms` }}
               >
                 {/* Image */}
                 <div
@@ -383,13 +384,13 @@ function MainContent() {
                   </div>
                   <h3
                     className="font-bold text-base leading-snug cursor-pointer hover:underline"
-                    style={{ color: NAVY, ...SF }}
+                    style={{ color: "white", ...SF }}
                   >
                     {article.title}
                   </h3>
-                  <p className="text-sm text-gray-500 leading-relaxed">{article.excerpt}</p>
+                  <p className="text-sm text-gray-400 leading-relaxed">{article.excerpt}</p>
                   <div className="flex items-center justify-between mt-auto pt-1">
-                    <a href="#" className="text-xs font-semibold border-b" style={{ color: NAVY, borderColor: NAVY, ...SF }}>
+                    <a href="#" className="text-xs font-semibold border-b" style={{ color: "white", borderColor: NAVY, ...SF }}>
                       Read Article
                     </a>
                     <span className="text-xs text-gray-400">⏱ {article.readTime}</span>
@@ -401,7 +402,7 @@ function MainContent() {
 
           {/* Pagination */}
           {totalPages > 1 && (
-            <div className="flex items-center justify-between pt-4 border-t border-gray-100">
+            <div className="flex items-center justify-between pt-4 border-t border-white/10">
               <button
                 onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                 disabled={currentPage === 1}

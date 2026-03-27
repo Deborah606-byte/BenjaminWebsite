@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 
-const NAVY = '#1B2E6B'
+const NAVY = '#111827'
 const AMBER = '#F5A623'
 const SF = { fontFamily: 'Sora, sans-serif' }
 
@@ -44,16 +44,16 @@ const pillars = [
     id: 3,
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-        <path d="M12 2L2 7l10 5 10-5-10-5z" stroke={NAVY} strokeWidth="1.5" strokeLinejoin="round" fill="none" />
-        <path d="M2 17l10 5 10-5M2 12l10 5 10-5" stroke={NAVY} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+        <path d="M12 2L2 7l10 5 10-5-10-5z" stroke={AMBER} strokeWidth="1.5" strokeLinejoin="round" fill="none" />
+        <path d="M2 17l10 5 10-5M2 12l10 5 10-5" stroke={AMBER} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
       </svg>
     ),
     title: 'Data Ethics in EdTech',
     description:
       'Investigating the ethical implications of AI-driven analytics in higher education, focusing on student privacy and algorithmic bias mitigation.',
     tags: [],
-    bg: '#FDF0E0',
-    dark: false,
+    bg: '#111827',
+    dark: true,
     wide: false,
   },
   {
@@ -123,22 +123,22 @@ const partners = ['MIT Media Lab', 'Stanford Ed', 'Oxford Robotics', 'CERN Digit
 // --- HERO ---
 function ResearchHero() {
   return (
-    <section className="pt-32 pb-16 px-6 md:px-12 lg:px-24 bg-white">
+    <section className="pt-32 pb-16 px-6 md:px-12 lg:px-24 bg-transparent">
       <div className="max-w-6xl mx-auto flex flex-col-reverse lg:flex-row items-center gap-12">
 
         {/* Text */}
-        <div className="flex-1">
+        <div className="flex-1 animate-fade-up">
           <span
             className="inline-block text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-6"
             style={{ backgroundColor: `${AMBER}20`, color: AMBER, ...SF }}
           >
             The Researcher
           </span>
-          <h1 className="font-bold text-4xl md:text-5xl leading-tight mb-6" style={{ color: NAVY, ...SF }}>
+          <h1 className="font-bold text-4xl md:text-5xl leading-tight mb-6" style={{ color: "white", ...SF }}>
             Advancing <br /> Knowledge Through <br />
             <span style={{ color: AMBER }}>Intentional Design.</span>
           </h1>
-          <p className="text-gray-600 text-base leading-relaxed max-w-lg">
+          <p className="text-gray-300 text-base leading-relaxed max-w-lg">
             Benjamin Agyemang's research investigates the intersection of human
             cognitive patterns and digital environments, seeking to build more
             accessible and effective educational systems.
@@ -146,7 +146,7 @@ function ResearchHero() {
         </div>
 
         {/* Image + Badge */}
-        <div className="flex-1 flex justify-center lg:justify-end">
+        <div className="flex-1 flex justify-center lg:justify-end animate-fade-up" style={{ animationDelay: '200ms' }}>
           <div className="relative">
             <div className="w-64 h-64 md:w-72 md:h-72 rounded-2xl overflow-hidden bg-gray-900">
               <img
@@ -154,18 +154,18 @@ function ResearchHero() {
                 alt="Research"
                 className="w-full h-full object-cover opacity-80"
                 onError={(e) => {
-                  e.target.parentElement.style.background = 'linear-gradient(135deg, #1B2E6B, #0d1b3e)'
+                  e.target.parentElement.style.background = 'linear-gradient(135deg, #111827, #0d1b3e)'
                   e.target.style.display = 'none'
                 }}
               />
             </div>
             {/* Badge */}
             <div
-              className="absolute -bottom-4 -left-4 px-5 py-3 rounded-xl"
-              style={{ backgroundColor: `${AMBER}15`, border: `1px solid ${AMBER}40` }}
+              className="absolute -bottom-4 -left-4 px-5 py-3 rounded-xl backdrop-blur-md animate-fade-up"
+              style={{ backgroundColor: `rgba(245, 166, 35, 0.9)`, border: `1px solid rgba(255, 255, 255, 0.2)`, boxShadow: '0 8px 32px rgba(0,0,0,0.3)', animationDelay: '400ms' }}
             >
-              <p className="font-bold text-2xl" style={{ color: NAVY, ...SF }}>12+</p>
-              <p className="text-xs text-gray-600">Active Research Streams</p>
+              <p className="font-bold text-2xl text-white" style={SF}>12+</p>
+              <p className="text-xs font-medium text-white/90">Active Research Streams</p>
             </div>
           </div>
         </div>
@@ -178,21 +178,23 @@ function ResearchHero() {
 // --- CORE RESEARCH PILLARS ---
 function ResearchPillars() {
   return (
-    <section className="py-20 px-6 md:px-12 lg:px-24 bg-gray-50">
+    <section className="py-20 px-6 md:px-12 lg:px-24 bg-transparent">
       <div className="max-w-6xl mx-auto">
-        <h2 className="font-bold text-3xl md:text-4xl mb-2" style={{ color: NAVY, ...SF }}>
+        <h2 className="font-bold text-3xl md:text-4xl mb-2 animate-fade-up" style={{ color: "white", ...SF }}>
           Core Research Pillars
         </h2>
-        <div style={{ width: '3rem', height: '3px', backgroundColor: AMBER, marginBottom: '2.5rem' }} />
+        <div className="animate-fade-up" style={{ width: '3rem', height: '3px', backgroundColor: AMBER, marginBottom: '2.5rem', animationDelay: '100ms' }} />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {pillars.map((pillar) => (
+          {pillars.map((pillar, idx) => (
             <div
               key={pillar.id}
-              className="rounded-2xl p-8 flex flex-col gap-4"
+              className="rounded-2xl p-8 flex flex-col gap-4 animate-fade-up hover:-translate-y-1 transition-all duration-300"
               style={{
-                backgroundColor: pillar.bg,
-                boxShadow: pillar.bg === 'white' ? '0 2px 20px rgba(27,46,107,0.08)' : 'none',
+                backgroundColor: pillar.bg === 'white' ? '#111827' : pillar.bg,
+                border: '1px solid rgba(255,255,255,0.05)',
+                boxShadow: '0 10px 30px rgba(0,0,0,0.2)',
+                animationDelay: `${idx * 150 + 200}ms`
               }}
             >
               {/* Icon */}
@@ -226,7 +228,7 @@ function ResearchPillars() {
                     <span
                       key={tag}
                       className="text-xs font-semibold px-3 py-1 rounded-full"
-                      style={{ backgroundColor: `${NAVY}10`, color: NAVY, ...SF }}
+                      style={{ backgroundColor: `${NAVY}10`, color: "white", ...SF }}
                     >
                       {tag}
                     </span>
@@ -258,10 +260,10 @@ function ResearchPillars() {
 // --- ACTIVE RESEARCH ---
 function ActiveResearch() {
   return (
-    <section className="py-20 px-6 md:px-12 lg:px-24 bg-white">
+    <section className="py-20 px-6 md:px-12 lg:px-24 bg-transparent">
       <div className="max-w-6xl mx-auto">
-        <div className="flex items-end justify-between mb-2">
-          <h2 className="font-bold text-3xl md:text-4xl" style={{ color: NAVY, ...SF }}>
+        <div className="flex items-end justify-between mb-2 animate-fade-up">
+          <h2 className="font-bold text-3xl md:text-4xl" style={{ color: "white", ...SF }}>
             Active Research
           </h2>
           <div className="hidden md:flex items-center gap-4 text-xs font-semibold pb-1" style={SF}>
@@ -275,12 +277,12 @@ function ActiveResearch() {
             </span>
           </div>
         </div>
-        <div style={{ width: '3rem', height: '3px', backgroundColor: AMBER, marginBottom: '0.75rem' }} />
-        <p className="text-gray-500 text-sm mb-10">Currently underway at the Intersection Lab.</p>
+        <div className="animate-fade-up" style={{ width: '3rem', height: '3px', backgroundColor: AMBER, marginBottom: '0.75rem', animationDelay: '100ms' }} />
+        <p className="text-gray-400 text-sm mb-10 animate-fade-up" style={{ animationDelay: '200ms' }}>Currently underway at the Intersection Lab.</p>
 
-        <div className="flex flex-col divide-y divide-gray-100">
-          {activeResearch.map((item) => (
-            <div key={item.id} className="py-7 flex flex-col md:flex-row md:items-start gap-4">
+        <div className="flex flex-col divide-y divide-white/10">
+          {activeResearch.map((item, idx) => (
+            <div key={item.id} className="py-7 flex flex-col md:flex-row md:items-start gap-4 animate-fade-up" style={{ animationDelay: `${idx * 150 + 300}ms` }}>
               {/* Status + Title */}
               <div className="md:w-48 shrink-0">
                 <span
@@ -293,18 +295,18 @@ function ActiveResearch() {
                 >
                   {item.status}
                 </span>
-                <p className="font-bold text-base" style={{ color: NAVY, ...SF }}>{item.title}</p>
+                <p className="font-bold text-base" style={{ color: "white", ...SF }}>{item.title}</p>
               </div>
 
               {/* Description */}
-              <p className="flex-1 text-gray-600 text-sm leading-relaxed">{item.description}</p>
+              <p className="flex-1 text-gray-300 text-sm leading-relaxed">{item.description}</p>
 
               {/* Link */}
               <div className="shrink-0">
                 <a
                   href="#"
                   className="inline-flex items-center px-4 py-2 rounded-full text-xs font-semibold transition-all hover:opacity-80"
-                  style={{ backgroundColor: `${NAVY}08`, color: NAVY, ...SF }}
+                  style={{ backgroundColor: `${NAVY}08`, color: "white", ...SF }}
                 >
                   {item.link}
                 </a>
@@ -320,11 +322,11 @@ function ActiveResearch() {
 // --- FUNDING & PARTNERS ---
 function FundingPartners() {
   return (
-    <section className="py-20 px-6 md:px-12 lg:px-24 bg-gray-50">
+    <section className="py-20 px-6 md:px-12 lg:px-24 bg-transparent">
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
 
         {/* Funding */}
-        <div className="rounded-2xl p-8 text-white" style={{ backgroundColor: NAVY }}>
+        <div className="rounded-2xl p-8 text-white animate-fade-up" style={{ backgroundColor: '#111827', border: '1px solid rgba(255,255,255,0.05)' }}>
           <h3 className="font-bold text-xl mb-6" style={SF}>Funding & Grants</h3>
           <div className="flex flex-col gap-6">
             {funding.map((f) => (
@@ -343,15 +345,15 @@ function FundingPartners() {
         </div>
 
         {/* Partners */}
-        <div className="rounded-2xl p-8 bg-white" style={{ boxShadow: '0 2px 20px rgba(27,46,107,0.08)' }}>
-          <h3 className="font-bold text-xl mb-6" style={{ color: NAVY, ...SF }}>Institutional Partners</h3>
-          <div className="grid grid-cols-2 gap-3 mb-6">
-            {partners.map((p) => (
-              <div
-                key={p}
-                className="flex items-center justify-center py-4 rounded-xl text-sm font-semibold text-center"
-                style={{ backgroundColor: '#f4f6fb', color: NAVY, ...SF }}
-              >
+          <div className="rounded-2xl p-8 bg-transparent animate-fade-up" style={{ boxShadow: '0 2px 20px rgba(27,46,107,0.08)', animationDelay: '200ms' }}>
+            <h3 className="font-bold text-xl mb-6" style={{ color: "white", ...SF }}>Institutional Partners</h3>
+            <div className="grid grid-cols-2 gap-3 mb-6">
+              {partners.map((p) => (
+                <div
+                  key={p}
+                  className="flex items-center justify-center py-4 rounded-xl text-sm font-semibold text-center"
+                  style={{ backgroundColor: 'rgba(255,255,255,0.05)', color: "white", ...SF }}
+                >
                 {p}
               </div>
             ))}
@@ -362,10 +364,10 @@ function FundingPartners() {
             className="rounded-xl p-4"
             style={{ backgroundColor: `${AMBER}12` }}
           >
-            <p className="font-semibold text-sm mb-1" style={{ color: NAVY, ...SF }}>
+            <p className="font-semibold text-sm mb-1" style={{ color: "white", ...SF }}>
               Interested in working together?
             </p>
-            <p className="text-xs text-gray-500 mb-3">
+            <p className="text-xs text-gray-400 mb-3">
               I am currently open to collaborative research projects focusing on AI ethics and UX.
             </p>
             <a

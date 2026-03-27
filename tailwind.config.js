@@ -8,9 +8,9 @@ export default {
     extend: {
       colors: {
         navy: {
-          DEFAULT: '#1B2E6B',
-          dark: '#111f50',
-          light: '#253a85',
+          DEFAULT: '#111827', // Darker gray/blue for cards
+          dark: '#0f172a',
+          light: '#1f2937',
         },
         amber: {
           DEFAULT: '#F5A623',

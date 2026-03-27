@@ -16,8 +16,10 @@
   }
 
   body {
-    @apply font-body text-gray-800 bg-white antialiased;
-  }
+  @apply font-sans antialiased;
+  background-color: #000424;
+  color: white;
+}
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-display;
@@ -30,7 +32,7 @@
   }
 
   .btn-secondary {
-    @apply inline-flex items-center gap-2 bg-transparent text-navy border-2 border-navy font-display font-semibold text-sm px-6 py-3 rounded-full hover:bg-navy hover:text-white transition-all duration-200;
+    @apply inline-flex items-center gap-2 bg-transparent text-white border-2 border-white font-display font-semibold text-sm px-6 py-3 rounded-full hover:bg-white hover:text-navy transition-all duration-200;
   }
 
   .btn-navy {
@@ -50,11 +52,11 @@
   }
 
   .card {
-    @apply bg-white rounded-2xl transition-all duration-300;
+    @apply bg-white/5 border border-white/10 rounded-2xl transition-all duration-300;
   }
 
   .card-navy {
-    @apply bg-navy text-white rounded-2xl;
+    @apply bg-navy border border-white/5 text-white rounded-2xl shadow-xl shadow-black/20;
   }
 
   .badge {
@@ -62,19 +64,19 @@
   }
 
   .badge-navy {
-    @apply badge bg-navy/10 text-navy;
+    @apply badge bg-white/10 text-white;
   }
 
   .badge-amber {
-    @apply badge bg-amber/15 text-amber-dark;
+    @apply badge bg-amber/15 text-amber;
   }
 
   .badge-outline {
-    @apply badge border border-gray-300 text-gray-600;
+    @apply badge border border-white/20 text-gray-300;
   }
 
   .heading-section {
-    @apply font-display font-bold text-navy text-3xl md:text-4xl;
+    @apply font-display font-bold text-white text-3xl md:text-4xl;
   }
 
   .heading-underline::after {

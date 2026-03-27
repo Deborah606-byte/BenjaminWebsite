@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-const NAVY = '#1B2E6B'
+const NAVY = '#111827'
 const AMBER = '#F5A623'
 const SF = { fontFamily: 'Sora, sans-serif' }
 
@@ -80,22 +80,22 @@ const filters = ['All Work', 'Peer-Reviewed', 'Book Chapters', 'Conference Paper
 // --- HERO ---
 function PublicationsHero() {
   return (
-    <section className="pt-32 pb-16 px-6 md:px-12 lg:px-24 bg-white">
+    <section className="pt-32 pb-16 px-6 md:px-12 lg:px-24 bg-transparent">
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-start justify-between gap-8">
 
         {/* Left */}
-        <div className="flex-1">
+        <div className="flex-1 animate-fade-up">
           <span
             className="inline-block text-xs font-semibold tracking-widest uppercase mb-4"
             style={{ color: AMBER, ...SF }}
           >
             Knowledge Dissemination
           </span>
-          <h1 className="font-bold text-4xl md:text-5xl leading-tight mb-6" style={{ color: NAVY, ...SF }}>
+          <h1 className="font-bold text-4xl md:text-5xl leading-tight mb-6" style={{ color: "white", ...SF }}>
             Scholarly <br />
             <span style={{ color: AMBER }}>Contributions</span>
           </h1>
-          <p className="text-gray-600 text-base leading-relaxed max-w-lg">
+          <p className="text-gray-300 text-base leading-relaxed max-w-lg">
             A curated archive of peer-reviewed research, theoretical explorations,
             and collaborative inquiries focused on the intersection of educational
             policy and digital pedagogical equity.
@@ -104,8 +104,8 @@ function PublicationsHero() {
 
         {/* Citation Summary Card */}
         <div
-          className="shrink-0 px-6 py-5 rounded-2xl flex items-center gap-5"
-          style={{ backgroundColor: '#f4f6fb', border: `1px solid ${NAVY}15` }}
+          className="shrink-0 px-6 py-5 rounded-2xl flex items-center gap-5 animate-fade-up"
+          style={{ backgroundColor: '#111827', border: `1px solid rgba(255,255,255,0.05)`, animationDelay: '200ms' }}
         >
           <div
             className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0"
@@ -117,15 +117,15 @@ function PublicationsHero() {
             </svg>
           </div>
           <div>
-            <p className="text-xs font-semibold text-gray-500 mb-2" style={SF}>Citation Summary</p>
+            <p className="text-xs font-semibold text-gray-400 mb-2" style={SF}>Citation Summary</p>
             <div className="flex gap-6">
               <div>
-                <p className="font-bold text-2xl" style={{ color: NAVY, ...SF }}>24+</p>
-                <p className="text-xs text-gray-500">Journal Articles</p>
+                <p className="font-bold text-2xl" style={{ color: "white", ...SF }}>24+</p>
+                <p className="text-xs text-gray-400">Journal Articles</p>
               </div>
               <div>
-                <p className="font-bold text-2xl" style={{ color: NAVY, ...SF }}>1.2k</p>
-                <p className="text-xs text-gray-500">Citations</p>
+                <p className="font-bold text-2xl" style={{ color: "white", ...SF }}>1.2k</p>
+                <p className="text-xs text-gray-400">Citations</p>
               </div>
             </div>
           </div>
@@ -139,14 +139,14 @@ function PublicationsHero() {
 // --- SEARCH + FILTER ---
 function SearchFilter({ activeFilter, setActiveFilter, search, setSearch }) {
   return (
-    <section className="pb-8 px-6 md:px-12 lg:px-24 bg-white">
+    <section className="pb-8 px-6 md:px-12 lg:px-24 bg-transparent">
       <div className="max-w-6xl mx-auto">
         <div
-          className="flex flex-col md:flex-row items-center gap-4 p-4 rounded-2xl"
-          style={{ backgroundColor: '#f4f6fb' }}
+          className="flex flex-col md:flex-row items-center gap-4 p-4 rounded-2xl animate-fade-up"
+          style={{ backgroundColor: '#111827', border: '1px solid rgba(255,255,255,0.05)', animationDelay: '300ms' }}
         >
           {/* Search */}
-          <div className="flex items-center gap-3 flex-1 bg-white rounded-xl px-4 py-3" style={{ boxShadow: '0 1px 8px rgba(27,46,107,0.07)' }}>
+          <div className="flex items-center gap-3 flex-1 bg-white/5 rounded-xl px-4 py-3" style={{ border: '1px solid rgba(255,255,255,0.1)' }}>
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
               <circle cx="8" cy="8" r="5.5" stroke="#9ca3af" strokeWidth="1.5" fill="none" />
               <path d="M12.5 12.5L16 16" stroke="#9ca3af" strokeWidth="1.5" strokeLinecap="round" />
@@ -156,7 +156,7 @@ function SearchFilter({ activeFilter, setActiveFilter, search, setSearch }) {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by keyword, year, or journal..."
-              className="flex-1 text-sm outline-none bg-transparent text-gray-700"
+              className="flex-1 text-sm outline-none bg-transparent text-gray-300"
               style={{ fontFamily: 'DM Sans, sans-serif' }}
             />
           </div>
@@ -169,10 +169,10 @@ function SearchFilter({ activeFilter, setActiveFilter, search, setSearch }) {
                 onClick={() => setActiveFilter(f)}
                 className="px-4 py-2 rounded-full text-xs font-semibold transition-all"
                 style={{
-                  backgroundColor: activeFilter === f ? NAVY : 'white',
-                  color: activeFilter === f ? 'white' : '#6b7280',
+                  backgroundColor: activeFilter === f ? AMBER : 'rgba(255,255,255,0.05)',
+                  color: activeFilter === f ? 'white' : '#9ca3af',
                   ...SF,
-                  boxShadow: activeFilter === f ? 'none' : '0 1px 4px rgba(0,0,0,0.06)',
+                  border: activeFilter === f ? 'none' : '1px solid rgba(255,255,255,0.1)',
                 }}
               >
                 {f}
@@ -190,25 +190,25 @@ function PeerReviewedSection({ visible }) {
   if (!visible) return null
   return (
     <div className="mb-16">
-      <div className="flex items-center justify-between mb-6">
-        <h2 className="font-bold text-2xl" style={{ color: NAVY, ...SF }}>
+      <div className="flex items-center justify-between mb-6 animate-fade-up">
+        <h2 className="font-bold text-2xl" style={{ color: "white", ...SF }}>
           Peer-Reviewed Journals
         </h2>
         <span className="font-bold text-lg" style={{ color: AMBER, ...SF }}>01</span>
       </div>
 
       <div className="flex flex-col gap-6">
-        {peerReviewed.map((pub) => (
+        {peerReviewed.map((pub, idx) => (
           <div
             key={pub.id}
-            className="p-6 rounded-2xl bg-white"
-            style={{ boxShadow: '0 2px 20px rgba(27,46,107,0.08)' }}
+            className="p-6 rounded-2xl bg-transparent animate-fade-up"
+            style={{ boxShadow: '0 2px 20px rgba(27,46,107,0.08)', animationDelay: `${idx * 150 + 100}ms` }}
           >
             {/* Badges */}
             <div className="flex flex-wrap items-center gap-2 mb-3">
               <span
                 className="text-xs font-bold px-2.5 py-1 rounded-full"
-                style={{ backgroundColor: `${NAVY}10`, color: NAVY, ...SF }}
+                style={{ backgroundColor: `${NAVY}10`, color: "white", ...SF }}
               >
                 {pub.type}
               </span>
@@ -232,14 +232,14 @@ function PeerReviewedSection({ visible }) {
             </h3>
 
             {/* Citation */}
-            <p className="text-sm text-gray-500 mb-3">{pub.citation}</p>
+            <p className="text-sm text-gray-400 mb-3">{pub.citation}</p>
 
             {/* Links */}
             <div className="flex flex-wrap gap-4">
               <a
                 href={pub.pdfLink}
                 className="flex items-center gap-1.5 text-xs font-semibold"
-                style={{ color: NAVY, ...SF }}
+                style={{ color: "white", ...SF }}
               >
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                   <rect x="2" y="1" width="10" height="12" rx="1.5" stroke={NAVY} strokeWidth="1.2" fill="none" />
@@ -249,7 +249,7 @@ function PeerReviewedSection({ visible }) {
               </a>
               <a
                 href="#"
-                className="flex items-center gap-1.5 text-xs font-semibold text-gray-400 hover:text-gray-600"
+                className="flex items-center gap-1.5 text-xs font-semibold text-gray-400 hover:text-gray-300"
               >
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                   <path d="M7 1v8M4 6l3 3 3-3M2 11h10v2H2v-2z" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
@@ -269,17 +269,17 @@ function BookChaptersSection({ visible }) {
   if (!visible) return null
   return (
     <div className="mb-16">
-      <div className="flex items-center justify-between mb-6">
-        <h2 className="font-bold text-2xl" style={{ color: NAVY, ...SF }}>Book Chapters</h2>
+      <div className="flex items-center justify-between mb-6 animate-fade-up">
+        <h2 className="font-bold text-2xl" style={{ color: "white", ...SF }}>Book Chapters</h2>
         <span className="font-bold text-lg" style={{ color: AMBER, ...SF }}>02</span>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {bookChapters.map((ch) => (
+        {bookChapters.map((ch, idx) => (
           <div
             key={ch.id}
-            className="p-6 rounded-2xl bg-white flex flex-col gap-3"
-            style={{ boxShadow: '0 2px 20px rgba(27,46,107,0.08)' }}
+            className="p-6 rounded-2xl bg-transparent flex flex-col gap-3 animate-fade-up"
+            style={{ boxShadow: '0 2px 20px rgba(27,46,107,0.08)', animationDelay: `${idx * 150 + 100}ms` }}
           >
             <span
               className="text-xs font-bold px-2.5 py-1 rounded-full w-fit"
@@ -287,8 +287,8 @@ function BookChaptersSection({ visible }) {
             >
               {ch.chapter}
             </span>
-            <h3 className="font-bold text-base" style={{ color: NAVY, ...SF }}>{ch.title}</h3>
-            <p className="text-sm text-gray-500 leading-relaxed">{ch.book}</p>
+            <h3 className="font-bold text-base" style={{ color: "white", ...SF }}>{ch.title}</h3>
+            <p className="text-sm text-gray-400 leading-relaxed">{ch.book}</p>
             <div className="flex items-center justify-between mt-auto pt-2 border-t border-gray-100">
               <p className="text-xs text-gray-400">{ch.isbn}</p>
               <a
@@ -311,17 +311,17 @@ function ConferencePapersSection({ visible }) {
   if (!visible) return null
   return (
     <div className="mb-16">
-      <div className="flex items-center justify-between mb-6">
-        <h2 className="font-bold text-2xl" style={{ color: NAVY, ...SF }}>Conference Papers</h2>
+      <div className="flex items-center justify-between mb-6 animate-fade-up">
+        <h2 className="font-bold text-2xl" style={{ color: "white", ...SF }}>Conference Papers</h2>
         <span className="font-bold text-lg" style={{ color: AMBER, ...SF }}>03</span>
       </div>
 
       <div className="flex flex-col gap-4">
-        {conferncePapers.map((paper) => (
+        {conferncePapers.map((paper, idx) => (
           <div
             key={paper.id}
-            className="flex gap-5 items-start p-5 rounded-2xl bg-white"
-            style={{ boxShadow: '0 2px 20px rgba(27,46,107,0.08)' }}
+            className="flex gap-5 items-start p-5 rounded-2xl bg-[#111827] border border-white/5 animate-fade-up"
+            style={{ boxShadow: '0 10px 30px rgba(0,0,0,0.2)', animationDelay: `${idx * 150 + 100}ms` }}
           >
             {/* Date badge */}
             <div
@@ -334,15 +334,15 @@ function ConferencePapersSection({ visible }) {
 
             {/* Content */}
             <div className="flex-1">
-              <h3 className="font-bold text-sm mb-1" style={{ color: NAVY, ...SF }}>{paper.title}</h3>
-              <p className="text-xs text-gray-500 mb-3">{paper.venue}</p>
+              <h3 className="font-bold text-sm mb-1" style={{ color: "white", ...SF }}>{paper.title}</h3>
+              <p className="text-xs text-gray-400 mb-3">{paper.venue}</p>
               <div className="flex flex-wrap gap-3">
                 {paper.links.map((link) => (
                   <a
                     key={link.label}
                     href={link.href}
                     className="flex items-center gap-1 text-xs font-semibold"
-                    style={{ color: NAVY, ...SF }}
+                    style={{ color: "white", ...SF }}
                   >
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
                       <path d="M2 6h8M6 2l4 4-4 4" stroke={NAVY} strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
@@ -362,12 +362,12 @@ function ConferencePapersSection({ visible }) {
 // --- CTA BANNER ---
 function CTABanner() {
   return (
-    <section className="py-16 px-6 md:px-12 lg:px-24 bg-gray-50">
+    <section className="py-16 px-6 md:px-12 lg:px-24 bg-transparent">
       <div className="max-w-6xl mx-auto">
-        <div
-          className="px-10 py-14 rounded-3xl text-center text-white"
-          style={{ backgroundColor: NAVY }}
-        >
+          <div
+            className="px-10 py-14 rounded-3xl text-center text-white animate-fade-up"
+            style={{ backgroundColor: '#111827', border: '1px solid rgba(255,255,255,0.05)' }}
+          >
           <h2 className="font-bold text-2xl md:text-3xl mb-3" style={SF}>
             Looking for a specific manuscript or collaboration?
           </h2>
@@ -388,7 +388,7 @@ function CTABanner() {
               href="https://scholar.google.com"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center px-6 py-3 rounded-full text-sm font-semibold transition-all hover:bg-white hover:text-blue-900 whitespace-nowrap"
+              className="inline-flex items-center justify-center px-6 py-3 rounded-full text-sm font-semibold transition-all hover:bg-transparent hover:text-blue-900 whitespace-nowrap"
               style={{ border: '2px solid white', color: 'white', ...SF }}
             >
               View Google Scholar Profile
@@ -419,7 +419,7 @@ export default function Publications() {
         search={search}
         setSearch={setSearch}
       />
-      <section className="py-10 px-6 md:px-12 lg:px-24 bg-white">
+      <section className="py-10 px-6 md:px-12 lg:px-24 bg-transparent">
         <div className="max-w-6xl mx-auto">
           <PeerReviewedSection visible={showPeer} />
           <BookChaptersSection visible={showChapters} />
