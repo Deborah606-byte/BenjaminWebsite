@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body text-gray-800 bg-white antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-amber text-white font-display font-semibold text-sm px-6 py-3 rounded-full hover:bg-amber-dark transition-all duration-200 hover:-translate-y-0.5;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 bg-transparent text-navy border-2 border-navy font-display font-semibold text-sm px-6 py-3 rounded-full hover:bg-navy hover:text-white transition-all duration-200;
+  }
+
+  .btn-navy {
+    @apply inline-flex items-center gap-2 bg-navy text-white font-display font-semibold text-sm px-6 py-3 rounded-full hover:bg-navy-dark transition-all duration-200;
+  }
+
+  .section-label {
+    @apply text-amber font-display font-semibold text-xs tracking-widest uppercase;
+  }
+
+  .section {
+    @apply py-20 px-6 md:px-12 lg:px-24;
+  }
+
+  .container-main {
+    @apply max-w-6xl mx-auto;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl transition-all duration-300;
+  }
+
+  .card-navy {
+    @apply bg-navy text-white rounded-2xl;
+  }
+
+  .badge {
+    @apply text-xs font-display font-semibold px-3 py-1 rounded-full;
+  }
+
+  .badge-navy {
+    @apply badge bg-navy/10 text-navy;
+  }
+
+  .badge-amber {
+    @apply badge bg-amber/15 text-amber-dark;
+  }
+
+  .badge-outline {
+    @apply badge border border-gray-300 text-gray-600;
+  }
+
+  .heading-section {
+    @apply font-display font-bold text-navy text-3xl md:text-4xl;
+  }
+
+  .heading-underline::after {
+    content: '';
+    display: block;
+    width: 3rem;
+    height: 3px;
+    background-color: #F5A623;
+    margin-top: 0.5rem;
+  }
+}

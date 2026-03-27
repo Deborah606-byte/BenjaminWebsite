@@ -1,0 +1,355 @@
+import { Link } from 'react-router-dom'
+
+const NAVY = '#1B2E6B'
+const AMBER = '#F5A623'
+const SF = { fontFamily: 'Sora, sans-serif' }
+
+// --- DATA ---
+const ongoingProjects = [
+  {
+    id: 1,
+    tags: ['Research', 'Design'],
+    title: 'Neuro-Inclusive Learning Interface',
+    description:
+      'Redesigning digital pedagogy environments for diverse cognitive processing styles and accessibility.',
+    bg: '#4a9e8e',
+    icon: (
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="20" stroke="rgba(255,255,255,0.3)" strokeWidth="1.5" fill="none" />
+        <circle cx="24" cy="24" r="12" stroke="rgba(255,255,255,0.5)" strokeWidth="1.5" fill="none" />
+        <circle cx="24" cy="24" r="4" fill="white" />
+      </svg>
+    ),
+  },
+  {
+    id: 2,
+    tags: ['Development', 'Research'],
+    title: 'Digital Literacy in the Global South',
+    description:
+      'An ethnographic and technical study of infrastructure deployment and educational uptake in rural Ghana.',
+    bg: '#2d5a3d',
+    icon: (
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+        <ellipse cx="24" cy="24" rx="20" ry="14" stroke="rgba(255,255,255,0.4)" strokeWidth="1.5" fill="none" />
+        <path d="M4 24h40M24 10c-5 4-8 9-8 14s3 10 8 14M24 10c5 4 8 9 8 14s-3 10-8 14" stroke="rgba(255,255,255,0.4)" strokeWidth="1.5" fill="none" />
+      </svg>
+    ),
+  },
+  {
+    id: 3,
+    tags: ['Design', 'Development'],
+    title: 'Algorithmic Accountability Framework',
+    description:
+      'Developing transparent auditing tools for AI-driven admissions and scholarship evaluation systems.',
+    bg: '#f0ede6',
+    icon: (
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+        <rect x="8" y="8" width="32" height="32" rx="4" stroke={NAVY} strokeWidth="1.5" fill="none" />
+        <path d="M16 24h16M16 32h10M16 16h16" stroke={NAVY} strokeWidth="1.5" strokeLinecap="round" />
+      </svg>
+    ),
+    dark: false,
+  },
+]
+
+const caseStudies = [
+  {
+    id: 1,
+    title: 'The CogniLearn Initiative',
+    challenge:
+      'Standardized learning management systems (LMS) often penalize students with ADHD and dyslexia through rigid navigational hierarchies and sensory overload.',
+    approach:
+      'Iterative user testing with neurodivergent cohorts to develop a "modular canvas" UI that allows users to customize information density and sensory inputs.',
+    impact:
+      'Implementation across three regional institutions resulted in a 22% increase in task completion rates among neurodivergent students.',
+    imageBg: '#e8f0ee',
+    imageRight: true,
+  },
+  {
+    id: 2,
+    title: 'CivicConnect Africa',
+    challenge:
+      'High data costs and inconsistent electricity in sub-Saharan rural areas prevent effective engagement with digital civic platforms.',
+    approach:
+      'Developed a progressive web app (PWA) optimized for 2G speeds with offline-first synchronization capabilities and SMS fallback protocols.',
+    impact:
+      'Successfully bridged communication between 45 local governance councils and over 12,000 previously unreached constituents.',
+    imageBg: '#f5f0e8',
+    imageRight: false,
+  },
+]
+
+const archiveItems = [
+  { title: 'OpenSource Pedagogy Bot', description: 'Slack-based integration for classroom management.', year: '2022', icon: '📦' },
+  { title: 'Visualizing Data Ethics', description: 'Interactive gallery of biased training sets.', year: '2021', icon: '📊' },
+  { title: 'Memory & UI Patterns', description: 'Exploratory whitepaper on mnemonic interface design.', year: '2020', icon: '🧠' },
+  { title: 'Urban Tech Equity', description: 'Community-led mapping of municipal digital resources.', year: '2019', icon: '🗺️' },
+]
+
+// --- HERO ---
+function ProjectsHero() {
+  return (
+    <section className="pt-32 pb-16 px-6 md:px-12 lg:px-24 bg-white">
+      <div className="max-w-6xl mx-auto flex flex-col-reverse lg:flex-row items-center gap-12">
+
+        {/* Text */}
+        <div className="flex-1">
+          <span
+            className="inline-block text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-6"
+            style={{ backgroundColor: `${AMBER}20`, color: AMBER, ...SF }}
+          >
+            The Researcher
+          </span>
+          <h1 className="font-bold text-4xl md:text-5xl leading-tight mb-6" style={{ color: NAVY, ...SF }}>
+            Strategic Projects &{' '}
+            <span style={{ color: AMBER }}>Creative Inquiries</span>
+          </h1>
+          <p className="text-gray-600 text-base leading-relaxed max-w-lg">
+            An exploration of the intersection between cognitive science, digital
+            equity, and human-centered design. Each project serves as a bridge
+            between theoretical research and practical technological solutions.
+          </p>
+        </div>
+
+        {/* Image + Badge */}
+        <div className="flex-1 flex justify-center lg:justify-end">
+          <div className="relative">
+            <div className="w-64 h-52 md:w-72 md:h-60 rounded-2xl overflow-hidden bg-gray-100">
+              <img
+                src="/assets/PROJECTSPIC.jpeg"
+                alt="Projects"
+                className="w-full h-full object-cover"
+                onError={(e) => {
+                  e.target.parentElement.style.background = 'linear-gradient(135deg, #e8f0ee, #f0ede6)'
+                  e.target.style.display = 'none'
+                }}
+              />
+            </div>
+            {/* Badge */}
+            <div
+              className="absolute -bottom-4 -right-4 px-5 py-3 rounded-xl"
+              style={{ backgroundColor: `${AMBER}15`, border: `1px solid ${AMBER}40` }}
+            >
+              <p className="font-bold text-2xl" style={{ color: NAVY, ...SF }}>12+</p>
+              <p className="text-xs text-gray-600">Active Research Streams</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  )
+}
+
+// --- ONGOING PROJECTS ---
+function OngoingProjects() {
+  return (
+    <section className="py-20 px-6 md:px-12 lg:px-24 bg-gray-50">
+      <div className="max-w-6xl mx-auto">
+        <h2 className="font-bold text-2xl mb-2" style={{ color: NAVY, ...SF }}>
+          Ongoing Projects
+        </h2>
+        <div style={{ width: '3rem', height: '3px', backgroundColor: AMBER, marginBottom: '2.5rem' }} />
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {ongoingProjects.map((project) => (
+            <div
+              key={project.id}
+              className="rounded-2xl overflow-hidden bg-white flex flex-col"
+              style={{ boxShadow: '0 2px 20px rgba(27,46,107,0.08)' }}
+            >
+              {/* Image area */}
+              <div
+                className="h-40 flex items-center justify-center"
+                style={{ backgroundColor: project.bg }}
+              >
+                {project.icon}
+              </div>
+
+              {/* Content */}
+              <div className="p-6 flex flex-col flex-1 gap-3">
+                {/* Tags */}
+                <div className="flex flex-wrap gap-2">
+                  {project.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="text-xs font-semibold px-2.5 py-1 rounded-full"
+                      style={{ backgroundColor: `${NAVY}10`, color: NAVY, ...SF }}
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                <h3 className="font-bold text-base" style={{ color: NAVY, ...SF }}>
+                  {project.title}
+                </h3>
+
+                <p className="text-sm text-gray-500 leading-relaxed flex-1">
+                  {project.description}
+                </p>
+
+                <a
+                  href="#"
+                  className="text-sm font-semibold inline-flex items-center gap-1 mt-1"
+                  style={{ color: AMBER, ...SF }}
+                >
+                  View Project
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M3 8h10M8 3l5 5-5 5" stroke={AMBER} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+// --- FLAGSHIP CASE STUDIES ---
+function CaseStudies() {
+  return (
+    <section className="py-20 px-6 md:px-12 lg:px-24 bg-white">
+      <div className="max-w-6xl mx-auto">
+        <h2 className="font-bold text-2xl mb-2" style={{ color: NAVY, ...SF }}>
+          Flagship Case Studies
+        </h2>
+        <div style={{ width: '3rem', height: '3px', backgroundColor: AMBER, marginBottom: '2.5rem' }} />
+
+        <div className="flex flex-col gap-12">
+          {caseStudies.map((study) => (
+            <div
+              key={study.id}
+              className={`flex flex-col ${study.imageRight ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-8 items-center rounded-2xl overflow-hidden`}
+              style={{ boxShadow: '0 2px 20px rgba(27,46,107,0.08)' }}
+            >
+              {/* Image */}
+              <div
+                className="w-full lg:w-64 h-56 lg:h-full shrink-0 flex items-center justify-center"
+                style={{ backgroundColor: study.imageBg, minHeight: '240px' }}
+              >
+                <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                  <circle cx="40" cy="30" r="16" stroke={NAVY} strokeWidth="1.5" strokeOpacity="0.3" fill="none" />
+                  <path d="M16 68c0-13.255 10.745-24 24-24s24 10.745 24 24" stroke={NAVY} strokeWidth="1.5" strokeOpacity="0.3" strokeLinecap="round" fill="none" />
+                </svg>
+              </div>
+
+              {/* Content */}
+              <div className="flex-1 p-8">
+                <h3 className="font-bold text-xl mb-6" style={{ color: NAVY, ...SF }}>
+                  {study.title}
+                </h3>
+
+                <div className="flex flex-col gap-5">
+                  {[
+                    { label: 'Challenge', text: study.challenge },
+                    { label: 'Approach', text: study.approach },
+                    { label: 'Impact', text: study.impact },
+                  ].map((item) => (
+                    <div key={item.label}>
+                      <p
+                        className="text-xs font-bold tracking-widest uppercase mb-1"
+                        style={{ color: AMBER, ...SF }}
+                      >
+                        {item.label}
+                      </p>
+                      <p className="text-sm text-gray-600 leading-relaxed">{item.text}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+// --- PROJECT ARCHIVE ---
+function ProjectArchive() {
+  return (
+    <section className="py-20 px-6 md:px-12 lg:px-24 bg-gray-50">
+      <div className="max-w-6xl mx-auto">
+        <h2 className="font-bold text-2xl mb-1" style={{ color: NAVY, ...SF }}>
+          Project Archive
+        </h2>
+        <p className="text-gray-500 text-sm mb-2">Past collaborations and smaller research inquiries.</p>
+        <div style={{ width: '3rem', height: '3px', backgroundColor: AMBER, marginBottom: '2rem' }} />
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {archiveItems.map((item) => (
+            <div
+              key={item.title}
+              className="flex items-start gap-4 p-5 rounded-xl bg-white group cursor-pointer hover:shadow-md transition-all"
+              style={{ boxShadow: '0 1px 8px rgba(27,46,107,0.06)' }}
+            >
+              <div
+                className="w-10 h-10 rounded-lg flex items-center justify-center text-lg shrink-0"
+                style={{ backgroundColor: `${NAVY}08` }}
+              >
+                {item.icon}
+              </div>
+              <div className="flex-1">
+                <p className="font-semibold text-sm" style={{ color: NAVY, ...SF }}>{item.title}</p>
+                <p className="text-xs text-gray-500 mt-0.5">{item.description}</p>
+              </div>
+              <span className="text-xs text-gray-400 shrink-0 mt-0.5">{item.year}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+// --- CTA BANNER ---
+function CTABanner() {
+  return (
+    <section className="py-20 px-6 md:px-12 lg:px-24 bg-white">
+      <div className="max-w-6xl mx-auto">
+        <div
+          className="px-10 py-16 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left"
+          style={{ backgroundColor: NAVY }}
+        >
+          <h2 className="font-bold text-white text-2xl md:text-3xl" style={SF}>
+            Interested in collaborating on a <br className="hidden md:block" />
+            new initiative? Let's connect.
+          </h2>
+          <div className="flex flex-col sm:flex-row gap-4 shrink-0">
+            <a
+              href="mailto:benjamin@example.com"
+              className="inline-flex items-center justify-center px-6 py-3 rounded-full text-sm font-semibold text-white hover:opacity-90 transition-all whitespace-nowrap"
+              style={{ backgroundColor: AMBER, ...SF }}
+            >
+              Start a Conversation
+            </a>
+            <a
+              href="/assets/CV.pdf"
+              download
+              className="inline-flex items-center justify-center px-6 py-3 rounded-full text-sm font-semibold transition-all hover:bg-white hover:text-blue-900 whitespace-nowrap"
+              style={{ border: '2px solid white', color: 'white', ...SF }}
+            >
+              Download CV
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+// --- PAGE EXPORT ---
+export default function Projects() {
+  return (
+    <>
+      <ProjectsHero />
+      <OngoingProjects />
+      <CaseStudies />
+      <ProjectArchive />
+      <CTABanner />
+    </>
+  )
+}
