@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import ContactModal from './ContactModal';
+import LOGO from '../assets/LOGO.png';
 
 const navLinks = [
   { label: 'Home', path: '/' },
@@ -45,13 +46,8 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
         {/* Logo */}
-        <NavLink
-          to="/"
-          className="font-bold text-lg tracking-tight"
-          style={{ fontFamily: 'Sora, sans-serif' }}
-        >
-          <span style={{ color: "white" }}>BENJAMIN </span>
-          <span style={{ color: '#F5A623' }}>AGYEMANG</span>
+        <NavLink to="/" className="flex items-center">
+          <img src={LOGO} alt="Benjamin Agyemang Logo" className="h-10 md:h-12 w-auto object-contain" />
         </NavLink>
 
         {/* Desktop Nav Links */}

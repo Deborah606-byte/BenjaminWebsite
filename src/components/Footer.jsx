@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom'
+import LOGO from '../assets/LOGO.png'
 
 export default function Footer() {
   return (
     <footer className="bg-[#000424] border-t border-white/10 py-10 px-6 md:px-12">
-      <div className="max-w-6xl mx-auto flex flex-col items-center gap-6">
-        <Link to="/" className="font-bold text-xl" style={{ fontFamily: 'Sora, sans-serif' }}>
-          <span style={{ color: "white" }}>BENJAMIN </span>
-          <span style={{ color: '#F5A623' }}>AGYEMANG</span>
+      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+        <Link to="/" className="flex items-center">
+          <img src={LOGO} alt="Benjamin Agyemang Logo" className="h-10 md:h-12 w-auto object-contain" />
         </Link>
         
         {/* Social Icons */}
@@ -37,7 +37,7 @@ export default function Footer() {
           </a>
         </div>
 
-        <div className="flex flex-col items-center gap-2">
+        <div className="flex flex-col md:items-end items-center gap-2">
           <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2">
             {['Privacy Policy', 'Terms of Service', 'ORCID'].map((label) => (
               <a key={label} href="#" className="text-xs text-gray-400 hover:text-gray-200 transition-colors">{label}</a>
