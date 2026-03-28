@@ -1,6 +1,6 @@
-import React from 'react';
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
+import ContactModal from './ContactModal';
 
 const navLinks = [
   { label: 'Home', path: '/' },
@@ -15,6 +15,7 @@ const navLinks = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [contactOpen, setContactOpen] = useState(false)
   const location = useLocation()
 
   // Detect scroll for shadow effect
@@ -23,6 +24,13 @@ export default function Navbar() {
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
+
+  // Handle custom event to open modal from other components
+  useEffect(() => {
+    const handleOpenModal = () => setContactOpen(true);
+    window.addEventListener('openContactModal', handleOpenModal);
+    return () => window.removeEventListener('openContactModal', handleOpenModal);
+  }, []);
 
   // Close mobile menu when route changes
   useEffect(() => {
@@ -66,13 +74,13 @@ export default function Navbar() {
         </nav>
 
         {/* Contact Button */}
-        <a
-          href="mailto:benjamin@example.com"
-          className="hidden lg:inline-flex items-center px-6 py-2.5 rounded-full text-sm font-semibold text-white"
+        <button
+          onClick={() => setContactOpen(true)}
+          className="hidden lg:inline-flex items-center px-6 py-2.5 rounded-full text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
           style={{ backgroundColor: '#F5A623', fontFamily: 'Sora, sans-serif' }}
         >
           CONTACT
-        </a>
+        </button>
 
         {/* Mobile Menu Button */}
         <button
@@ -118,8 +126,20 @@ export default function Navbar() {
               {link.label}
             </NavLink>
           ))}
+          <button
+            onClick={() => {
+              setContactOpen(true);
+              setMenuOpen(false);
+            }}
+            className="text-sm px-4 py-3 rounded-xl text-left mt-2"
+            style={{ color: '#F5A623', fontFamily: 'Sora, sans-serif', fontWeight: '600', backgroundColor: 'rgba(245, 166, 35, 0.1)' }}
+          >
+            CONTACT
+          </button>
         </nav>
       </div>
+
+      <ContactModal isOpen={contactOpen} onClose={() => setContactOpen(false)} />
     </header>
   )
 }

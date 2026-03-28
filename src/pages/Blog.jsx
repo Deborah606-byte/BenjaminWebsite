@@ -150,8 +150,10 @@ const categories = [
 // --- HERO ---
 function BlogHero() {
   return (
-    <section className="pt-32 pb-6 px-6 md:px-12 lg:px-24 bg-transparent">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-6 animate-fade-up">
+    <>
+      {/* HERO */}
+      <section className="pt-28 pb-12 md:pt-32 md:pb-16 px-6 md:px-12 lg:px-24 bg-transparent">
+        <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-6 animate-fade-up">
         <div>
           <span
             className="inline-block text-xs font-semibold tracking-widest uppercase mb-4"
@@ -176,13 +178,14 @@ function BlogHero() {
         </div>
       </div>
     </section>
+    </>
   )
 }
 
-// --- FEATURED POSTS ---
-function FeaturedPosts() {
+// --- FEATURED POST ---
+function FeaturedPost() {
   return (
-    <section className="py-10 px-6 md:px-12 lg:px-24 bg-transparent">
+    <section className="pb-12 md:pb-16 px-6 md:px-12 lg:px-24 bg-transparent">
       <div className="max-w-6xl mx-auto flex flex-col lg:flex-row gap-6">
 
         {/* Main featured */}
@@ -283,7 +286,7 @@ function MainContent() {
   }
 
   return (
-    <section className="py-10 px-6 md:px-12 lg:px-24 bg-transparent">
+    <section className="py-12 md:py-16 px-6 md:px-12 lg:px-24 bg-transparent border-t border-white/10">
       <div className="max-w-6xl mx-auto flex flex-col lg:flex-row gap-10">
 
         {/* Sidebar */}
@@ -457,8 +460,31 @@ export default function Blog() {
   return (
     <>
       <BlogHero />
-      <FeaturedPosts />
+      <FeaturedPost />
       <MainContent />
+      {/* NEWSLETTER CTA */}
+      <section className="py-12 md:py-20 px-6 md:px-12 lg:px-24 bg-transparent border-t border-white/10">
+        <div className="max-w-4xl mx-auto">
+          <div className="rounded-3xl p-10 md:p-16 text-center animate-fade-up" style={{ backgroundColor: '#111827', border: '1px solid rgba(255,255,255,0.05)' }}>
+            <h2 className="font-bold text-3xl md:text-4xl mb-4" style={{ color: "white", ...SF }}>
+              Join the Conversation
+            </h2>
+            <p className="text-gray-300 mb-8 max-w-xl mx-auto">
+              Get monthly essays on the intersection of cognitive science, design,
+              and education directly to your inbox.
+            </p>
+            <div className="flex flex-col sm:flex-row justify-center gap-3 max-w-md mx-auto">
+              <button
+                onClick={() => window.dispatchEvent(new CustomEvent('openContactModal'))}
+                className="w-full sm:w-auto px-8 py-3.5 rounded-full text-sm font-semibold text-white hover:opacity-90 transition-all"
+                style={{ backgroundColor: AMBER, ...SF }}
+              >
+                Get In Touch
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   )
 }

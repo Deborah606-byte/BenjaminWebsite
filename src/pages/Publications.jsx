@@ -80,8 +80,10 @@ const filters = ['All Work', 'Peer-Reviewed', 'Book Chapters', 'Conference Paper
 // --- HERO ---
 function PublicationsHero() {
   return (
-    <section className="pt-32 pb-16 px-6 md:px-12 lg:px-24 bg-transparent">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-start justify-between gap-8">
+    <>
+      {/* HERO */}
+      <section className="pt-28 pb-12 md:pt-32 md:pb-16 px-6 md:px-12 lg:px-24 bg-transparent">
+        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-start justify-between gap-8">
 
         {/* Left */}
         <div className="flex-1 animate-fade-up">
@@ -133,13 +135,14 @@ function PublicationsHero() {
 
       </div>
     </section>
+    </>
   )
 }
 
 // --- SEARCH + FILTER ---
 function SearchFilter({ activeFilter, setActiveFilter, search, setSearch }) {
   return (
-    <section className="pb-8 px-6 md:px-12 lg:px-24 bg-transparent">
+    <section className="pb-8 md:pb-12 px-6 md:px-12 lg:px-24 bg-transparent">
       <div className="max-w-6xl mx-auto">
         <div
           className="flex flex-col md:flex-row items-center gap-4 p-4 rounded-2xl animate-fade-up"
@@ -362,7 +365,7 @@ function ConferencePapersSection({ visible }) {
 // --- CTA BANNER ---
 function CTABanner() {
   return (
-    <section className="py-16 px-6 md:px-12 lg:px-24 bg-transparent">
+    <section className="py-12 md:py-16 px-6 md:px-12 lg:px-24 bg-transparent border-t border-white/10">
       <div className="max-w-6xl mx-auto">
           <div
             className="px-10 py-14 rounded-3xl text-center text-white animate-fade-up"
@@ -377,13 +380,13 @@ function CTABanner() {
             partnerships.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="mailto:benjamin@example.com"
-              className="inline-flex items-center justify-center px-6 py-3 rounded-full text-sm font-semibold text-white hover:opacity-90 transition-all whitespace-nowrap"
-              style={{ backgroundColor: AMBER, ...SF }}
+            <button
+              onClick={() => window.dispatchEvent(new CustomEvent('openContactModal'))}
+              className="inline-flex items-center justify-center px-6 py-3 rounded-full text-sm font-semibold transition-all hover:bg-[#F5A623] hover:border-[#F5A623] hover:text-white whitespace-nowrap"
+              style={{ border: '2px solid white', color: 'white', ...SF }}
             >
-              Request PDF Manuscript
-            </a>
+              Get In Touch
+            </button>
             <a
               href="https://scholar.google.com"
               target="_blank"
@@ -419,7 +422,7 @@ export default function Publications() {
         search={search}
         setSearch={setSearch}
       />
-      <section className="py-10 px-6 md:px-12 lg:px-24 bg-transparent">
+      <section className="pb-12 md:pb-20 px-6 md:px-12 lg:px-24 bg-transparent">
         <div className="max-w-6xl mx-auto">
           <PeerReviewedSection visible={showPeer} />
           <BookChaptersSection visible={showChapters} />

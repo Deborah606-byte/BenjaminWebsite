@@ -89,8 +89,10 @@ const archiveItems = [
 // --- HERO ---
 function ProjectsHero() {
   return (
-    <section className="pt-32 pb-16 px-6 md:px-12 lg:px-24 bg-transparent">
-      <div className="max-w-6xl mx-auto flex flex-col-reverse lg:flex-row items-center gap-12">
+    <>
+      {/* HERO */}
+      <section className="pt-28 pb-12 md:pt-32 md:pb-16 px-6 md:px-12 lg:px-24 bg-transparent">
+        <div className="max-w-6xl mx-auto flex flex-col-reverse lg:flex-row items-center gap-10 md:gap-12">
 
         {/* Text */}
         <div className="flex-1 animate-fade-up">
@@ -137,14 +139,15 @@ function ProjectsHero() {
         </div>
 
       </div>
-    </section>
+      </section>
+    </>
   )
 }
 
 // --- ONGOING PROJECTS ---
 function OngoingProjects() {
   return (
-    <section className="py-20 px-6 md:px-12 lg:px-24 bg-transparent">
+    <section className="py-12 md:py-20 px-6 md:px-12 lg:px-24 bg-transparent border-t border-white/10">
       <div className="max-w-6xl mx-auto">
         <h2 className="font-bold text-2xl mb-2" style={{ color: "white", ...SF }}>
           Ongoing Projects
@@ -211,7 +214,7 @@ function OngoingProjects() {
 // --- FLAGSHIP CASE STUDIES ---
 function CaseStudies() {
   return (
-    <section className="py-20 px-6 md:px-12 lg:px-24 bg-transparent">
+    <section className="py-12 md:py-20 px-6 md:px-12 lg:px-24 bg-transparent border-t border-white/10">
       <div className="max-w-6xl mx-auto">
         <h2 className="font-bold text-2xl mb-2" style={{ color: "white", ...SF }}>
           Flagship Case Studies
@@ -271,7 +274,7 @@ function CaseStudies() {
 // --- PROJECT ARCHIVE ---
 function ProjectArchive() {
   return (
-    <section className="py-20 px-6 md:px-12 lg:px-24 bg-transparent">
+    <section className="py-12 md:py-20 px-6 md:px-12 lg:px-24 bg-transparent border-t border-white/10">
       <div className="max-w-6xl mx-auto">
         <h2 className="font-bold text-2xl mb-1" style={{ color: "white", ...SF }}>
           Project Archive
@@ -308,29 +311,26 @@ function ProjectArchive() {
 // --- CTA BANNER ---
 function CTABanner() {
   return (
-    <section className="py-20 px-6 md:px-12 lg:px-24 bg-transparent">
+    <section className="py-12 md:py-20 px-6 md:px-12 lg:px-24 bg-transparent border-t border-white/10">
       <div className="max-w-6xl mx-auto">
-          <div className="px-10 py-16 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left bg-[#111827] border border-white/5 animate-fade-up">
-          <h2 className="font-bold text-white text-2xl md:text-3xl" style={SF}>
-            Interested in collaborating on a <br className="hidden md:block" />
-            new initiative? Let's connect.
-          </h2>
-          <div className="flex flex-col sm:flex-row gap-4 shrink-0">
-            <a
-              href="mailto:benjamin@example.com"
+        <div className="px-10 py-16 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left bg-[#111827] border border-white/5 animate-fade-up">
+          <div>
+            <h2 className="font-bold text-3xl md:text-4xl mb-3" style={{ color: "white", ...SF }}>
+              Have a project in mind?
+            </h2>
+            <p className="text-gray-300 text-sm md:text-base max-w-xl">
+              Whether it's curriculum design, data analysis, or a new research
+              initiative, I am always open to exploring new frontiers.
+            </p>
+          </div>
+          <div className="shrink-0">
+            <button
+              onClick={() => window.dispatchEvent(new CustomEvent('openContactModal'))}
               className="inline-flex items-center justify-center px-6 py-3 rounded-full text-sm font-semibold text-white hover:opacity-90 transition-all whitespace-nowrap"
               style={{ backgroundColor: AMBER, ...SF }}
             >
-              Start a Conversation
-            </a>
-            <a
-              href="/assets/CV.pdf"
-              download
-              className="inline-flex items-center justify-center px-6 py-3 rounded-full text-sm font-semibold transition-all hover:bg-transparent hover:text-blue-900 whitespace-nowrap"
-              style={{ border: '2px solid white', color: 'white', ...SF }}
-            >
-              Download CV
-            </a>
+              Discuss a Project
+            </button>
           </div>
         </div>
       </div>

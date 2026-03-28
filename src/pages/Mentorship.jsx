@@ -1,5 +1,13 @@
 import { useState } from 'react'
 
+// --- IMAGES ---
+import MENTORSHIP1 from '../assets/MENTORSHIP1.jpeg'
+import MENTORSHIP2 from '../assets/MENTORSHIP2.jpeg'
+import MENTORSHIP3 from '../assets/MENTORSHIP3.jpeg'
+import MENTORSHIP4 from '../assets/MENTORSHIP4.jpeg'
+import MENTORSHIP5 from '../assets/MENTORSHIP5.jpeg'
+import MENTORSHIP6 from '../assets/MENTORSHIP6.jpeg'
+
 const NAVY = '#111827'
 const AMBER = '#F5A623'
 const SF = { fontFamily: 'Sora, sans-serif' }
@@ -14,9 +22,9 @@ const philosophyPillars = [
         <path d="M2 17l10 5 10-5M2 12l10 5 10-5" stroke={AMBER} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
       </svg>
     ),
-    title: 'Editorial Rigor',
+    title: 'Academic Development',
     description:
-      'Applying the highest standards of peer-review logic to personal professional development and career strategy.',
+      'Working closely with students to support their critical thinking and engagement with geoscience at both undergraduate and graduate levels.',
   },
   {
     id: 2,
@@ -28,9 +36,9 @@ const philosophyPillars = [
         <path d="M17 15c1.657 0 3 1.343 3 3v3" stroke={AMBER} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       </svg>
     ),
-    title: 'Intellectual Kinship',
+    title: 'Inclusive Guidance',
     description:
-      'Building a network of scholars who support one another through shared values and interdisciplinary curiosity.',
+      'Grounded in patience, clarity, and a genuine commitment to student growth, fostering spaces where all individuals feel welcomed and supported.',
   },
   {
     id: 3,
@@ -40,55 +48,55 @@ const philosophyPillars = [
         <path d="M2 12h20M12 2c-3 4-4.5 7.5-4.5 10S9 18 12 22M12 2c3 4 4.5 7.5 4.5 10S15 18 12 22" stroke={AMBER} strokeWidth="1.5" strokeLinecap="round" fill="none" />
       </svg>
     ),
-    title: 'Public Visibility',
+    title: 'Global Mentorship',
     description:
-      'Transforming complex academic work into accessible, impactful narratives for a broader global audience.',
+      'Supporting international students from diverse countries and cultural backgrounds as they transition into new academic and social environments.',
   },
 ]
 
 const stats = [
-  { value: '120+', label: 'Scholars Mentored' },
-  { value: '15', label: 'Countries Reached' },
-  { value: '450+', label: 'Hours of Coaching' },
-  { value: '92%', label: 'Publication Success' },
+  { value: '5+', label: 'Years of Experience' },
+  { value: '2', label: 'Universities Served' },
+  { value: '100+', label: 'Students Supported' },
+  { value: '15+', label: 'Countries Reached' },
 ]
 
 const successStories = [
   {
     id: 1,
     type: 'large',
-    category: 'Global Policy',
-    name: 'Dr. Sarah Chen',
+    category: 'International Student Support',
+    name: 'Portland State University',
     quote:
-      '"The program helped me refine my research from a dense 400-page thesis into a series of actionable policy briefs that were adopted by the UN."',
-    outcome: 'Policy Advisor @ UN',
-    bg: '#f0ede6',
+      '"Benjamin provided invaluable support as an International Student Leader, helping students transition smoothly into new academic and social environments."',
+    outcome: 'Graduate Assistant & Mentor',
+    bg: '#111827',
   },
   {
     id: 2,
     type: 'quote',
     quote:
-      '"Benjamin\'s approach to structural editing redefined my entire perspective on scientific communication."',
-    author: 'Marcus T.',
-    role: 'Post-Doc Researcher, MIT',
+      '"His approach to mentorship is grounded in patience, clarity, and a genuine commitment to student growth in the geosciences."',
+    author: 'Geology Department',
+    role: 'University of Ghana',
     bg: NAVY,
   },
   {
     id: 3,
     type: 'small',
-    category: 'Biotech Innovation',
+    category: 'Academic Development',
     description:
-      'Secured $1.2M in research funding following the Narrative Architecture workshop series.',
-    bg: 'white',
+      'Supported students in developing critical thinking and engagement with geoscience coursework.',
+    bg: '#111827',
   },
   {
     id: 4,
     type: 'highlight',
-    title: 'Book Publishing Success',
+    title: 'Inclusive Environments',
     description:
-      'Under the guidance of the Editorial Scholar Program, 12 mentees have published first-edition books with university presses in the last 24 months.',
-    publishers: ['Oxford Press', 'Sage Publishing'],
-    bg: '#FDF0E0',
+      'Organized and led activities fostering inclusive spaces, providing guidance to help students feel welcomed and supported.',
+    publishers: ['Student Life', 'Academic Support'],
+    bg: '#111827',
   },
 ]
 
@@ -101,8 +109,10 @@ const eligibility = [
 // --- HERO ---
 function MentorshipHero() {
   return (
-    <section className="pt-32 pb-16 px-6 md:px-12 lg:px-24 bg-transparent">
-      <div className="max-w-6xl mx-auto flex flex-col-reverse lg:flex-row items-center gap-12">
+    <>
+      {/* HERO */}
+      <section className="pt-28 pb-12 md:pt-32 md:pb-16 px-6 md:px-12 lg:px-24 bg-transparent">
+        <div className="max-w-6xl mx-auto flex flex-col-reverse lg:flex-row items-center gap-10 md:gap-12">
 
         {/* Text */}
         <div className="flex-1 animate-fade-up">
@@ -113,42 +123,48 @@ function MentorshipHero() {
             Mentorship & Impact
           </span>
           <h1 className="font-bold text-4xl md:text-5xl leading-tight mb-6" style={{ color: "white", ...SF }}>
-            The Editorial <br />
-            <span style={{ color: AMBER }}>Scholar Program</span>
+            Guiding Growth & <br />
+            <span style={{ color: AMBER }}>Fostering Excellence</span>
           </h1>
-          <p className="text-gray-300 text-base leading-relaxed max-w-lg mb-8">
-            Bridging the gap between academic research and public discourse. We
-            nurture the next generation of thought leaders through rigorous
-            editorial standards and multidisciplinary collaboration.
-          </p>
-          <div className="flex flex-wrap gap-4">
-            <a
-              href="#apply"
-              className="inline-flex items-center px-6 py-3 rounded-full text-sm font-semibold text-white hover:opacity-90 transition-all"
-              style={{ backgroundColor: AMBER, ...SF }}
-            >
-              Apply for Mentorship →
-            </a>
-            <a
-              href="#stories"
-              className="inline-flex items-center px-6 py-3 rounded-full text-sm font-semibold transition-all hover:bg-white hover:text-navy"
-              style={{ border: `2px solid white`, color: "white", ...SF }}
-            >
-              View Impact Stories
-            </a>
+          <div className="flex flex-col gap-4 text-gray-300 text-sm md:text-base leading-relaxed max-w-xl mb-8">
+            <p>
+              Mentorship has been a central part of my academic and professional journey, shaping how I engage with students and emerging professionals across diverse backgrounds.
+            </p>
+            <p>
+              My experience spans both undergraduate and graduate levels, beginning with my role as a Teaching Assistant in the Earth Science Department at the University of Ghana, where I supported student learning and helped guide foundational understanding in geology.
+            </p>
+            <p className="font-semibold" style={{ color: AMBER }}>
+              I continue to value mentorship as an important part of my professional identity, creating spaces where individuals feel supported, empowered, and equipped to succeed.
+            </p>
           </div>
+          <div className="flex flex-col sm:flex-row gap-4">
+              <a
+                href="#apply"
+                className="inline-flex items-center px-6 py-3 rounded-full text-sm font-semibold text-white hover:opacity-90 transition-all"
+                style={{ backgroundColor: AMBER, ...SF }}
+              >
+                Apply for Mentorship →
+              </a>
+              <a
+                href="#stories"
+                className="inline-flex items-center justify-center px-6 py-3 rounded-full text-sm font-semibold transition-all hover:bg-[#F5A623] hover:border-[#F5A623] hover:text-white whitespace-nowrap"
+                style={{ border: '2px solid white', color: 'white', ...SF }}
+              >
+                View Impact Stories
+              </a>
+            </div>
         </div>
 
         {/* Image */}
         <div className="flex-1 flex justify-center lg:justify-end animate-fade-up" style={{ animationDelay: '200ms' }}>
           <div className="relative">
             <div
-              className="w-64 h-72 md:w-72 md:h-80 rounded-3xl overflow-hidden bg-gray-200"
+              className="w-64 h-72 md:w-80 md:h-96 rounded-3xl overflow-hidden bg-gray-200"
             >
               <img
-                src="/assets/MENTORPIC.jpeg"
+                src={MENTORSHIP1}
                 alt="Mentorship"
-                className="w-full h-full object-cover grayscale"
+                className="w-full h-full object-cover"
                 onError={(e) => {
                   e.target.parentElement.style.background = '#e5e7eb'
                   e.target.style.display = 'none'
@@ -164,22 +180,22 @@ function MentorshipHero() {
         </div>
 
       </div>
-    </section>
+      </section>
+    </>
   )
 }
 
 // --- PHILOSOPHY ---
 function Philosophy() {
   return (
-    <section className="py-20 px-6 md:px-12 lg:px-24 bg-transparent">
+    <section className="py-12 md:py-20 px-6 md:px-12 lg:px-24 bg-transparent border-t border-white/10">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12 animate-fade-up">
           <h2 className="font-bold text-3xl md:text-4xl mb-3" style={{ color: "white", ...SF }}>
-            Philosophy of Curated Growth
+            My Mentorship Approach
           </h2>
           <p className="text-gray-400 max-w-xl mx-auto text-sm leading-relaxed">
-            Mentorship is not just knowledge transfer; It is a collaborative
-            curation of one's professional identity and research narrative.
+            Creating spaces where individuals feel supported, empowered, and equipped to succeed in their academic and social environments.
           </p>
         </div>
 
@@ -207,10 +223,10 @@ function Philosophy() {
 }
 
 // --- STATS ---
-function StatsStrip() {
+function MentorshipStats() {
   return (
-    <section className="py-14 px-6 md:px-12" style={{ backgroundColor: '#111827' }}>
-      <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+    <section className="py-10 md:py-14 px-6 md:px-12" style={{ backgroundColor: '#111827' }}>
+      <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 text-center">
         {stats.map((stat, idx) => (
           <div key={stat.label} className="animate-fade-up" style={{ animationDelay: `${idx * 100}ms` }}>
             <p className="font-bold text-4xl md:text-5xl mb-2" style={{ color: AMBER, ...SF }}>
@@ -227,18 +243,18 @@ function StatsStrip() {
 // --- SUCCESS STORIES ---
 function SuccessStories() {
   return (
-    <section id="stories" className="py-20 px-6 md:px-12 lg:px-24 bg-transparent">
+    <section id="stories" className="py-12 md:py-20 px-6 md:px-12 lg:px-24 bg-transparent border-t border-white/10">
       <div className="max-w-6xl mx-auto">
         <div className="flex items-end justify-between mb-2 animate-fade-up">
           <h2 className="font-bold text-3xl md:text-4xl" style={{ color: "white", ...SF }}>
             Success Stories
           </h2>
-          <a href="#" className="text-sm font-semibold hidden md:block" style={{ color: AMBER, ...SF }}>
-            Read All Case Studies ↗
-          </a>
+          <span className="text-sm font-semibold hidden md:block" style={{ color: AMBER, ...SF }}>
+            Testimonials
+          </span>
         </div>
         <p className="text-gray-400 text-sm mb-2 animate-fade-up" style={{ animationDelay: '100ms' }}>
-          Explore how the Editorial Scholar Program has shaped trajectories across diverse fields.
+          Explore the impact of mentorship and academic guidance.
         </p>
         <div className="animate-fade-up" style={{ width: '3rem', height: '3px', backgroundColor: AMBER, marginBottom: '2.5rem', animationDelay: '200ms' }} />
 
@@ -359,8 +375,8 @@ function SuccessStories() {
   )
 }
 
-// --- APPLICATION FORM ---
-function ApplicationForm() {
+// --- APPLICATION SECTION ---
+function ApplicationSection() {
   const [form, setForm] = useState({
     fullName: '',
     institution: '',
@@ -372,7 +388,8 @@ function ApplicationForm() {
     setForm({ ...form, [e.target.name]: e.target.value })
   }
 
-  const handleSubmit = () => {
+  const handleSubmit = (e) => {
+    e.preventDefault()
     alert('Application submitted! Benjamin will be in touch soon.')
     setForm({ fullName: '', institution: '', researchFocus: '', statement: '' })
   }
@@ -390,16 +407,15 @@ function ApplicationForm() {
   }
 
   return (
-    <section id="apply" className="py-20 px-6 md:px-12 lg:px-24 bg-transparent">
+    <section id="apply" className="py-12 md:py-20 px-6 md:px-12 lg:px-24 bg-transparent border-t border-white/10">
       <div className="max-w-6xl mx-auto">
         <div className="rounded-3xl overflow-hidden flex flex-col lg:flex-row animate-fade-up" style={{ backgroundColor: '#111827', border: '1px solid rgba(255,255,255,0.05)' }}>
 
           {/* Left — Info */}
           <div className="lg:w-96 p-10 text-white flex flex-col gap-6" style={{ backgroundColor: 'rgba(255,255,255,0.03)' }}>
-            <h2 className="font-bold text-2xl" style={SF}>Apply for the 2025 Cohort</h2>
+            <h2 className="font-bold text-2xl" style={SF}>Looking for guidance in geoscience?</h2>
             <p className="text-sm leading-relaxed" style={{ color: 'rgba(255,255,255,0.7)' }}>
-              Limited to 10 scholars annually to ensure deep engagement and
-              rigorous editorial feedback.
+              Whether you are an undergraduate exploring geology or an international student navigating a new academic system, I am here to help.
             </p>
             <div className="flex flex-col gap-3 mt-2">
               {eligibility.map((item) => (
@@ -489,15 +505,64 @@ function ApplicationForm() {
   )
 }
 
+function MentorshipGallery() {
+  return (
+    <section className="py-12 md:py-20 px-6 md:px-12 lg:px-24 bg-transparent border-t border-white/10">
+      <div className="max-w-6xl mx-auto">
+        <div className="text-center mb-12 animate-fade-up">
+          <h2 className="font-bold text-3xl md:text-4xl mb-3" style={{ color: "white", ...SF }}>
+            Moments of Mentorship
+          </h2>
+          <p className="text-gray-400 max-w-xl mx-auto text-sm leading-relaxed">
+            A visual journey of guiding, teaching, and collaborating with emerging scholars and professionals.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {[MENTORSHIP2, MENTORSHIP3, MENTORSHIP4, MENTORSHIP5, MENTORSHIP6].map((img, idx) => (
+            <div 
+              key={idx} 
+              className="rounded-2xl overflow-hidden h-64 bg-white/5 border border-white/5 animate-fade-up hover:scale-[1.02] transition-transform duration-300"
+              style={{ animationDelay: `${idx * 100}ms` }}
+            >
+              <img 
+                src={img} 
+                alt={`Mentorship moment ${idx + 1}`} 
+                className="w-full h-full object-cover"
+              />
+            </div>
+          ))}
+          
+          {/* Add a filler card for the 6th slot to keep the grid even (since we used 1 in the hero) */}
+          <div 
+            className="rounded-2xl p-8 flex flex-col justify-center items-center text-center bg-[#111827] border border-white/5 animate-fade-up"
+            style={{ animationDelay: '500ms' }}
+          >
+            <div className="w-12 h-12 rounded-full mb-4 flex items-center justify-center" style={{ backgroundColor: `${AMBER}20` }}>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L2 7l10 5 10-5-10-5z" stroke={AMBER} strokeWidth="1.5" strokeLinejoin="round" />
+                <path d="M2 17l10 5 10-5M2 12l10 5 10-5" stroke={AMBER} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </div>
+            <h3 className="font-bold text-white text-lg mb-2" style={SF}>Join the Community</h3>
+            <p className="text-sm text-gray-400">Discover your path in geoscience.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 // --- PAGE EXPORT ---
 export default function Mentorship() {
   return (
     <>
       <MentorshipHero />
       <Philosophy />
-      <StatsStrip />
+      <MentorshipGallery />
+      <MentorshipStats />
       <SuccessStories />
-      <ApplicationForm />
+      <ApplicationSection />
     </>
   )
 }

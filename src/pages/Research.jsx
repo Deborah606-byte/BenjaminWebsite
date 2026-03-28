@@ -123,8 +123,10 @@ const partners = ['MIT Media Lab', 'Stanford Ed', 'Oxford Robotics', 'CERN Digit
 // --- HERO ---
 function ResearchHero() {
   return (
-    <section className="pt-32 pb-16 px-6 md:px-12 lg:px-24 bg-transparent">
-      <div className="max-w-6xl mx-auto flex flex-col-reverse lg:flex-row items-center gap-12">
+    <>
+      {/* HERO */}
+      <section className="pt-28 pb-12 md:pt-32 md:pb-16 px-6 md:px-12 lg:px-24 bg-transparent">
+        <div className="max-w-6xl mx-auto flex flex-col-reverse lg:flex-row items-center gap-10 md:gap-12">
 
         {/* Text */}
         <div className="flex-1 animate-fade-up">
@@ -171,14 +173,15 @@ function ResearchHero() {
         </div>
 
       </div>
-    </section>
+      </section>
+    </>
   )
 }
 
 // --- CORE RESEARCH PILLARS ---
 function ResearchPillars() {
   return (
-    <section className="py-20 px-6 md:px-12 lg:px-24 bg-transparent">
+    <section className="py-12 md:py-20 px-6 md:px-12 lg:px-24 bg-transparent">
       <div className="max-w-6xl mx-auto">
         <h2 className="font-bold text-3xl md:text-4xl mb-2 animate-fade-up" style={{ color: "white", ...SF }}>
           Core Research Pillars
@@ -260,7 +263,7 @@ function ResearchPillars() {
 // --- ACTIVE RESEARCH ---
 function ActiveResearch() {
   return (
-    <section className="py-20 px-6 md:px-12 lg:px-24 bg-transparent">
+    <section className="py-12 md:py-20 px-6 md:px-12 lg:px-24 bg-transparent border-t border-white/10">
       <div className="max-w-6xl mx-auto">
         <div className="flex items-end justify-between mb-2 animate-fade-up">
           <h2 className="font-bold text-3xl md:text-4xl" style={{ color: "white", ...SF }}>
@@ -322,7 +325,7 @@ function ActiveResearch() {
 // --- FUNDING & PARTNERS ---
 function FundingPartners() {
   return (
-    <section className="py-20 px-6 md:px-12 lg:px-24 bg-transparent">
+    <section className="py-12 md:py-20 px-6 md:px-12 lg:px-24 bg-transparent border-t border-white/10">
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
 
         {/* Funding */}
@@ -370,13 +373,13 @@ function FundingPartners() {
             <p className="text-xs text-gray-400 mb-3">
               I am currently open to collaborative research projects focusing on AI ethics and UX.
             </p>
-            <a
-              href="mailto:benjamin@example.com"
-              className="text-sm font-semibold"
+            <button
+              onClick={() => window.dispatchEvent(new CustomEvent('openContactModal'))}
+              className="text-sm font-semibold hover:text-white transition-colors"
               style={{ color: AMBER, ...SF }}
             >
               Get in touch →
-            </a>
+            </button>
           </div>
         </div>
 

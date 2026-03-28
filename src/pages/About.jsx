@@ -44,8 +44,10 @@ const awards = [
 // --- HERO ---
 function AboutHero() {
   return (
-    <section className="pt-32 pb-16 px-6 md:px-12 lg:px-24 bg-transparent">
-      <div className="max-w-6xl mx-auto flex flex-col-reverse lg:flex-row items-center gap-12">
+    <>
+      {/* HERO */}
+      <section className="pt-28 pb-12 md:pt-32 md:pb-16 px-6 md:px-12 lg:px-24 bg-transparent">
+        <div className="max-w-6xl mx-auto flex flex-col-reverse lg:flex-row items-center gap-10 md:gap-12">
 
         {/* Text */}
         <div className="flex-1 animate-fade-up">
@@ -90,14 +92,15 @@ function AboutHero() {
         </div>
 
       </div>
-    </section>
+      </section>
+    </>
   )
 }
 
-// --- RESEARCH SECTION ---
-function ResearchSection() {
+// --- RESEARCH & APPROACH ---
+function ResearchApproach() {
   return (
-    <section className="py-20 px-6 md:px-12 lg:px-24 bg-transparent">
+    <section className="py-12 md:py-20 px-6 md:px-12 lg:px-24 bg-transparent">
       <div className="max-w-6xl mx-auto">
         <h2 className="font-bold text-3xl md:text-4xl mb-2 animate-fade-up" style={{ color: "white", ...SF }}>Research</h2>
         <div className="animate-fade-up" style={{ width: '3rem', height: '3px', backgroundColor: AMBER, marginBottom: '2rem', animationDelay: '100ms' }} />
@@ -130,7 +133,7 @@ function ResearchSection() {
 // --- CREDENTIALS + PHILOSOPHY ---
 function CredentialsSection() {
   return (
-    <section className="py-20 px-6 md:px-12 lg:px-24 bg-transparent">
+    <section className="py-12 md:py-20 px-6 md:px-12 lg:px-24 bg-transparent">
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
 
         {/* Academic Credentials */}
@@ -187,7 +190,7 @@ function CredentialsSection() {
 // --- HUMAN CENTERED APPROACH ---
 function ApproachSection() {
   return (
-    <section className="py-20 px-6 md:px-12 lg:px-24 bg-transparent">
+    <section className="py-12 md:py-20 px-6 md:px-12 lg:px-24 bg-transparent border-t border-white/10">
       <div className="max-w-6xl mx-auto">
         <div className="rounded-2xl p-8 md:p-12 flex flex-col md:flex-row gap-10 items-start bg-transparent animate-fade-up" style={{ boxShadow: '0 2px 20px rgba(27,46,107,0.08)' }}>
 
@@ -246,7 +249,7 @@ function ApproachSection() {
 // --- HONORS & AWARDS ---
 function AwardsSection() {
   return (
-    <section className="py-20 px-6 md:px-12 lg:px-24 bg-transparent">
+    <section className="py-12 md:py-20 px-6 md:px-12 lg:px-24 bg-transparent border-t border-white/10">
       <div className="max-w-6xl mx-auto">
         <h2 className="font-bold text-3xl md:text-4xl mb-2 animate-fade-up" style={{ ...SF }}>
           <span style={{ color: "white" }}>Honors & </span>
@@ -282,10 +285,10 @@ function AwardsSection() {
 // --- CTA BANNER ---
 function CTABanner() {
   return (
-    <section className="py-20 px-6 md:px-12 lg:px-24 bg-transparent">
+    <section className="py-12 md:py-20 px-6 md:px-12 lg:px-24 bg-transparent">
       <div className="max-w-6xl mx-auto">
         <div
-          className="px-10 py-16 rounded-3xl text-center animate-fade-up"
+          className="px-6 py-10 md:px-10 md:py-16 rounded-3xl text-center animate-fade-up"
           style={{ backgroundColor: '#111827', border: '1px solid rgba(255,255,255,0.05)' }}
         >
           <h2 className="font-bold text-white text-3xl md:text-4xl mb-8" style={SF}>
@@ -300,13 +303,13 @@ function CTABanner() {
             >
               Download Academic CV
             </a>
-            <a
-              href="mailto:benjamin@example.com"
-              className="inline-flex items-center justify-center px-6 py-3 rounded-full text-sm font-semibold transition-all hover:bg-transparent hover:text-blue-900"
+            <button
+              onClick={() => window.dispatchEvent(new CustomEvent('openContactModal'))}
+              className="inline-flex items-center justify-center px-6 py-3 rounded-full text-sm font-semibold transition-all hover:bg-[#F5A623] hover:border-[#F5A623] hover:text-white"
               style={{ border: '2px solid white', color: 'white', ...SF }}
             >
               Contact Benjamin
-            </a>
+            </button>
           </div>
         </div>
       </div>
@@ -319,7 +322,7 @@ export default function About() {
   return (
     <>
       <AboutHero />
-      <ResearchSection />
+      <ResearchApproach />
       <CredentialsSection />
       <ApproachSection />
       <AwardsSection />
